@@ -27,20 +27,20 @@ export const ViewBasketInstruction: ChallengeInstruction = {
     },
     {
       text:
-          "First, go to the _Your Basket_ page to view your own shopping basket. It's likely to be empty, if you didn't add anything yet.",
+          "First, go to the _My Request_ page to view your own request cart. It's likely to be empty, if you didn't add anything yet.",
       fixture: 'app-navbar',
       unskippable: true,
       resolved: waitForAngularRouteToBeVisited('basket')
     },
     {
       text:
-          "To pass this challenge, you will need to peek into another user's basket while remaining logged in with your own account.",
+          "To pass this challenge, you will need to peek into another user's request cart while remaining logged in with your own account.",
       fixture: 'app-navbar',
       resolved: waitInMs(8000)
     },
     {
       text:
-          'If the application stores a reference to the basket somewhere in the browser, that might be a possible attack vector.',
+          'If the application stores a reference to the request cart somewhere in the browser, that might be a possible attack vector.',
       fixture: 'app-navbar',
       resolved: waitInMs(12000)
     },
@@ -52,7 +52,7 @@ export const ViewBasketInstruction: ChallengeInstruction = {
     },
     {
       text:
-          'Look over the names of the used session keys. Do you see something that might be related to the shopping basket? Try setting it to a different value! ✍️',
+          'Look over the names of the used session keys. Do you see something that might be related to the request cart (which is still called a basket internally)? Try setting it to a different value! ✍️',
       fixture: 'app-navbar',
       unskippable: true,
       async resolved () {
@@ -67,13 +67,13 @@ export const ViewBasketInstruction: ChallengeInstruction = {
     },
     {
       text:
-        'Great, you have changed the `bid` value which might be some ID for the shopping basket!',
+        'Great, you have changed the `bid` value which might be some ID for the request cart!',
       fixture: 'app-navbar',
       resolved: waitInMs(8000)
     },
     {
       text:
-          'Now, go to any other screen and then back to _Your Basket_. If nothing happens you might have set an invalid or non-existing `bid`. Try another in that case.',
+          'Now, go to any other screen and then back to _My Request_. If nothing happens you might have set an invalid or non-existing `bid`. Try another in that case.',
       fixture: 'app-navbar',
       fixtureAfter: true,
       unskippable: true,
@@ -89,7 +89,7 @@ export const ViewBasketInstruction: ChallengeInstruction = {
     },
     {
       text:
-          "🎉 Congratulations! You are now viewing another user's shopping basket!",
+          "🎉 Congratulations! You are now viewing another user's request cart!",
       fixture: 'app-basket',
       resolved: waitInMs(15000)
     }

@@ -70,7 +70,7 @@
       }
       @if (isLoggedIn()) {
         <button mat-menu-item [matMenuTriggerFor]="ordersSubMenu"
-          aria-label="Show Orders and Payment Menu">
+          aria-label="Show Requests and Budget Menu">
           <mat-icon>
             check_circle_outline
           </mat-icon>
@@ -103,7 +103,7 @@
     </mat-menu>
 
     <button mat-button routerLink="/basket" class="buttons nav-button"
-      aria-label="Show the shopping cart">
+      aria-label="Show my equipment request">
       <mat-icon>
         shopping_cart
       </mat-icon>
@@ -196,7 +196,7 @@
     </mat-menu>
 
     <mat-menu #ordersSubMenu="matMenu">
-      <button mat-menu-item routerLink="/order-history" aria-label="Go to order history page">
+      <button mat-menu-item routerLink="/order-history" aria-label="Go to my requests page">
         <mat-icon>
           archive
         </mat-icon>
@@ -204,7 +204,7 @@
           {{"LABEL_ORDER_HISTORY" | translate}}
         </span>
       </button>
-      <button mat-menu-item routerLink="/recycle" aria-label="Go to recycling page">
+      <button mat-menu-item routerLink="/recycle" aria-label="Go to hardware return page">
         <mat-icon>
           autorenew
         </mat-icon>
@@ -225,7 +225,7 @@
       }
       @if (isLoggedIn()) {
         <button mat-menu-item routerLink="/saved-payment-methods"
-          aria-label="Go to saved payment methods page">
+          aria-label="Go to saved company cards page">
           <mat-icon>
             credit_card
           </mat-icon>
@@ -235,7 +235,7 @@
         </button>
       }
       @if (isLoggedIn()) {
-        <button mat-menu-item routerLink="/wallet" aria-label="Go to wallet page">
+        <button mat-menu-item routerLink="/wallet" aria-label="Go to equipment budget page">
           <mat-icon>
             account_balance_wallet
           </mat-icon>

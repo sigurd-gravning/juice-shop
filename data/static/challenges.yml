@@ -1,7 +1,7 @@
 -
   name: 'Password Hash Leak'
   category: 'Sensitive Data Exposure'
-  description: 'Obtain the password (hash) of the currently logged-in user directly from a REST API endpoint.'
+  description: 'Jonas in IT claims the API never hands out credentials. Prove him wrong: obtain the password (hash) of the currently logged-in user directly from a REST API endpoint.'
   difficulty: 2
   hints:
     - 'You need to understand what happens "behind the scenes", so make sure to use your DevTools or a proxy to inspect network traffic.'
@@ -14,7 +14,7 @@
   category: 'XSS'
   tags:
     - Danger Zone
-  description: 'Perform a <i>persisted</i> XSS attack with <code>&lt;iframe src="javascript:alert(`xss`)"&gt;</code> without using the frontend application at all.'
+  description: 'Show that the API trusts input the frontend would never send: perform a <i>persisted</i> XSS attack with <code>&lt;iframe src="javascript:alert(`xss`)"&gt;</code> without using the frontend application at all.'
   difficulty: 3
   hints:
     - 'You need to work with the server-side API directly. Try different HTTP verbs on different entities exposed through the API.'
@@ -28,19 +28,19 @@
 -
   name: 'Access Log'
   category: 'Observability Failures'
-  description: 'Gain access to any access log file of the server.'
+  description: 'Amir from DevOps insists the server logs never leave the server. Gain access to any access log file of the server.'
   difficulty: 4
   hints:
     - 'Who would want a server access log to be accessible through a web application?'
     - 'Normally, server log files are written to disk on server side and are not accessible from the outside.'
-    - 'One particular file found in the folder you might already have found during the "Access a confidential document" challenge might give you an idea who is interested in such a public exposure.'
+    - 'One particular file found in the folder you might already have found during the "Confidential Document" challenge might give you an idea who is interested in such a public exposure.'
     - 'Drilling down one level into the file system might not be sufficient.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'
   key: accessLogDisclosureChallenge
 -
   name: 'Admin Registration'
   category: 'Improper Input Validation'
-  description: 'Register as a user with administrator privileges.'
+  description: 'Register as a user with administrator privileges, so the report can show that anyone can make themselves an IT admin.'
   difficulty: 3
   hints:
     - 'You have to assign the unassignable.'
@@ -53,7 +53,7 @@
   category: 'Broken Access Control'
   tags:
     - Good for Demos
-  description: 'Access the administration section of the portal.'
+  description: 'Find and access the administration section of the portal that Jonas in IT uses.'
   difficulty: 2
   hints:
     - 'It is just slightly harder to find than the score board link.'
@@ -71,7 +71,7 @@
   tags:
     - Danger Zone
     - Prerequisite
-  description: 'Overwrite the <a href="/ftp/legal.md">Legal Information</a> file.'
+  description: 'Prove that an attacker could tamper with company documents: overwrite the <a href="/ftp/legal.md">Legal Information</a> file.'
   difficulty: 6
   hints:
     - 'Look out for a tweet praising new functionality of OWASP Juice Shop, the open-source platform Tjuagut Hub is built on. Then find a third party vulnerability associated with it.'
@@ -88,7 +88,7 @@
   category: 'Broken Authentication'
   tags:
     - OSINT
-  description: 'Reset the password of Bjoern''s OWASP account via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
+  description: 'Bjoern''s OWASP account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Reset its password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
   difficulty: 3
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html'
   hints:
@@ -163,7 +163,7 @@
   category: 'Insecure Deserialization'
   tags:
     - Danger Zone
-  description: 'Perform a Remote Code Execution that would keep a less hardened application busy <em>forever</em>.'
+  description: 'Demonstrate a Remote Code Execution that would keep a less hardened application busy <em>forever</em>.'
   difficulty: 5
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html'
   hints:
@@ -171,7 +171,7 @@
     - 'As Tjuagut Hub is written in pure Javascript, there is one data format that is most probably used for serialization.'
     - 'You should try to make the server busy for all eternity.'
     - 'The challenge will be solved if you manage to trigger the protection of the application against a very specific DoS attack vector.'
-    - 'Similar to the "Let the server sleep for some time" challenge (which accepted nothing but NoSQL Injection as a solution) this challenge will only accept proper RCE as a solution. It cannot be solved by simply hammering the server with requests. That would probably just kill your server instance.'
+    - 'Similar to the "NoSQL DoS" challenge (which accepted nothing but NoSQL Injection as a solution) this challenge will only accept proper RCE as a solution. It cannot be solved by simply hammering the server with requests. That would probably just kill your server instance.'
   key: rceChallenge
   disabledEnv:
     - Docker
@@ -181,7 +181,7 @@
   category: 'Broken Anti Automation'
   tags:
     - Brute Force
-  description: 'Submit 10 or more feedback entries within 20 seconds.'
+  description: 'The feedback form has a CAPTCHA to stop spam. Show it does not work by submitting 10 or more feedback entries within 20 seconds.'
   difficulty: 3
   hints:
     - 'After finding a CAPTCHA bypass, write a script that automates feedback submission. Or open many browser tabs and be really quick.'
@@ -194,7 +194,7 @@
 -
   name: 'Change Bender''s Password'
   category: 'Broken Authentication'
-  description: 'Change Bender''s password into <i>slurmCl4ssic</i> without using SQL Injection or Forgot Password.'
+  description: 'Bender''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Change his password into <i>slurmCl4ssic</i> without using SQL Injection or Forgot Password.'
   difficulty: 5
   hints:
     - 'In previous releases this challenge was wrongly accused of being based on CSRF.'
@@ -207,13 +207,13 @@
   category: 'Injection'
   tags:
     - SQL
-  description: 'Order the Christmas special offer of 2014.'
+  description: 'Request the Christmas special offer of 2014.'
   difficulty: 4
   hints:
-    - 'Find out how the application handles unavailable products and try to find a loophole.'
-    - 'Find out how the portal hides deleted products from employees.'
-    - 'Try to craft an attack string that makes deleted products visible again.'
-    - 'You need to get the deleted product into your shopping cart and trigger the Checkout.'
+    - 'Find out how the application handles unavailable items and try to find a loophole.'
+    - 'Find out how the portal hides deleted items from employees.'
+    - 'Try to craft an attack string that makes deleted items visible again.'
+    - 'You need to get the deleted item into your request cart and trigger the request submission.'
     - 'Neither of the above can be achieved through the application frontend and it might even require (half-)Blind SQL Injection.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'
   key: christmasSpecialChallenge
@@ -255,7 +255,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - Good for Demos
-  description: 'Access a confidential document.'
+  description: 'Marte, the CEO, is worried that details of "Project Ravn" have leaked. Access a confidential document.'
   difficulty: 1
   hints:
     - 'Analyze and tamper with links in the application that deliver a file directly.'
@@ -268,11 +268,11 @@
   tags:
     - Tutorial
     - Good for Demos
-  description: 'Perform a <i>DOM</i> XSS attack with <code>&lt;iframe src="javascript:alert(`xss`)"&gt;</code>.'
+  description: 'Start the assessment with a classic: perform a <i>DOM</i> XSS attack with <code>&lt;iframe src="javascript:alert(`xss`)"&gt;</code>.'
   difficulty: 1
   hints:
     - 'Look for an input field where its content appears in the HTML when its form is submitted.'
-    - 'This challenge is almost indistinguishable from "Perform a reflected XSS attack" if you do not look "under the hood" to find out what the application actually does with the user input.'
+    - 'This challenge is almost indistinguishable from the "Reflected XSS" challenge if you do not look "under the hood" to find out what the application actually does with the user input.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html'
   key: localXssChallenge
   tutorial:
@@ -289,7 +289,7 @@
     - 'Find out which database system is in use and where it would usually store its schema definitions.'
     - 'Craft a UNION SELECT attack string to join the relevant data from any such identified system table into the original result.'
     - 'You might have to tackle some query syntax issues step-by-step, basically hopping from one error to the next.'
-    - 'As with "Order the Christmas special offer of 2014" this cannot be achieved through the application frontend.'
+    - 'As with the "Christmas Special" challenge, this cannot be achieved through the application frontend.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'
   key: dbSchemaChallenge
 -
@@ -298,7 +298,7 @@
   tags:
     - Contraption
     - Prerequisite
-  description: 'Use a deprecated B2B interface that was not properly shut down.'
+  description: 'The portal still carries a deprecated B2B interface from the platform it was built on. Show that it was not properly shut down by using it.'
   difficulty: 2
   hints:
     - 'The developers who disabled the interface think they could go invisible by just closing their eyes.'
@@ -317,7 +317,7 @@
     - Shenanigans
     - Contraption
     - Good for Demos
-  description: 'Find the hidden <a href="https://en.wikipedia.org/wiki/Easter_egg_(media)" target="_blank">easter egg</a>.'
+  description: 'Developers love to leave jokes behind. Find the hidden <a href="https://en.wikipedia.org/wiki/Easter_egg_(media)" target="_blank">easter egg</a>.'
   difficulty: 4
   hints:
     - 'If you solved one of the four file access challenges, you already know where to find the easter egg.'
@@ -338,7 +338,7 @@
 -
   name: 'Empty User Registration'
   category: 'Improper Input Validation'
-  description: 'Register a user with an empty email and password.'
+  description: 'Register a user with an empty email and password, to show that account creation has no input validation.'
   difficulty: 2
   hints:
     - 'Consider intercepting and playing with the request payload.'
@@ -349,7 +349,7 @@
   category: 'Injection'
   tags:
     - SQL
-  description: 'Log in with the (non-existing) accountant <i>acc0unt4nt@juice-sh.op</i> without ever registering that user.'
+  description: 'Henrik in Finance swears there is no such person in his team. Log in with the (non-existing) accountant <i>acc0unt4nt@juice-sh.op</i> without ever registering that user.'
   difficulty: 4
   hints:
     - 'Try to create the needed user "out of thin air".'
@@ -364,7 +364,7 @@
   category: 'Security Misconfiguration'
   tags:
     - Prerequisite
-  description: 'Provoke an error that is neither very gracefully nor consistently handled.'
+  description: 'Eirik at the helpdesk keeps getting strange error screenshots. Provoke an error that is neither very gracefully nor consistently handled.'
   difficulty: 1
   hints:
     - 'Try to submit bad input to forms. Alternatively tamper with URL paths or parameters.'
@@ -376,7 +376,7 @@
 -
   name: 'Expired Coupon'
   category: 'Improper Input Validation'
-  description: 'Successfully redeem an expired campaign coupon code.'
+  description: 'Successfully redeem an expired campaign budget code (coupon) that should no longer be accepted.'
   difficulty: 4
   hints:
     - 'Try to identify past special event or holiday campaigns of the portal first.'
@@ -401,7 +401,7 @@
 -
   name: 'Five-Star Feedback'
   category: 'Broken Access Control'
-  description: 'Get rid of all 5-star employee feedback.'
+  description: 'Someone wants all the praise for IT and Management gone. Get rid of all 5-star employee feedback.'
   difficulty: 2
   hints:
     - 'Once you found admin section of the application, this challenge is almost trivial.'
@@ -414,13 +414,13 @@
   tags:
     - Good for Demos
     - Code Analysis
-  description: 'Forge a coupon code that gives you a discount of at least 80%.'
+  description: 'Henrik in Finance believes budget codes (coupons) cannot be faked. Forge a code that gives you a discount of at least 80%.'
   difficulty: 6
   hints:
     - 'Try either a) a knowledgeable brute force attack or b) reverse engineering or c) some research in the cloud.'
     - 'One viable solution would be to reverse-engineer how coupon codes are generated and craft your own 80% coupon by using the same (or at least similar) implementation.'
     - 'Another possible solution might be harvesting as many previous coupon as possible and look for patterns that might give you a leverage for a brute force attack.'
-    - 'If all else fails, you could still try to blindly brute force the coupon code field before checkout.'
+    - 'If all else fails, you could still try to blindly brute force the budget code field before submitting a request.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html'
   key: forgedCouponChallenge
 -
@@ -428,7 +428,7 @@
   category: 'Broken Access Control'
   tags:
     - Tutorial
-  description: "Post some feedback in another user's name."
+  description: 'Post some feedback in another user''s name.'
   difficulty: 3
   hints:
     - 'You can solve this by tampering with the user interface or by intercepting the communication with the RESTful backend.'
@@ -443,13 +443,13 @@
   category: 'Broken Access Control'
   tags:
     - NoSQL/MongoDB
-  description: 'Post a product review as another user or edit any user''s existing review.'
+  description: 'Post an equipment review as another user or edit any user''s existing review.'
   difficulty: 3
   hints:
-    - 'Observe the flow of product review posting and editing and see if you can exploit it.'
+    - 'Observe the flow of equipment review posting and editing and see if you can exploit it.'
     - 'This challenge can be solved by using developers tool of your browser or with tools like postman.'
     - 'Analyze the form used for review submission and try to find a leverage point.'
-    - 'This challenge is pretty similar to "Post some feedback in another user’s name" challenge.'
+    - 'This challenge is pretty similar to the "Forged Feedback" challenge.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'
   key: forgedReviewChallenge
 -
@@ -492,7 +492,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - Contraption
-  description: 'Access a salesman''s forgotten backup file.'
+  description: 'Access the sales team''s forgotten backup file.'
   difficulty: 4
   hints:
     - 'You need to trick a security mechanism into thinking that the file you want has a valid file type.'
@@ -515,7 +515,7 @@
 -
   name: 'GDPR Data Erasure'
   category: 'Broken Authentication'
-  description: 'Log in with Chris'' erased user account.'
+  description: 'Sofie in HR confirmed that Chris'' account was erased on request, as GDPR requires. Log in with Chris'' erased user account anyway.'
   difficulty: 3
   hints:
     - 'Turns out that something is technically and legally wrong with the implementation of the "right to be forgotten" for users.'
@@ -527,11 +527,11 @@
 -
   name: 'GDPR Data Theft'
   category: 'Sensitive Data Exposure'
-  description: 'Steal someone else''s personal data without using Injection.'
+  description: 'Sofie in HR wants to know if personal data exports are safe. Steal someone else''s personal data without using Injection.'
   difficulty: 4
   hints:
     - 'Trick the regular Data Export to give you more than actually belongs to you.'
-    - 'You should not try to steal data from a "vanilla" user who never even ordered something from the portal.'
+    - 'You should not try to steal data from a "vanilla" user who never even requested something from the portal.'
     - 'As everything about this data export functionality happens on the server-side, it won’t be possible to just tamper with some HTTP requests to solve this challenge.'
     - 'Inspecting various server responses which contain user-specific data might give you a clue about the mistake the developers made.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html'
@@ -588,13 +588,13 @@
   tags:
     - Shenanigans
     - OSINT
-  description: 'Identify an unsafe product that was removed from the portal and <a href="/#/contact">inform Tjuagut IT</a> which ingredients are dangerous.'
+  description: 'An unsafe item was quietly removed from the portal. Identify it and <a href="/#/contact">inform Tjuagut IT</a> which ingredients are dangerous.'
   difficulty: 4
   hints:
     - 'Your own SQLi and someone else''s Ctrl-V will be your accomplices in this challenge!'
-    - 'You must first identify the "unsafe product" which is not available any more in the portal.'
-    - 'Solving the "Order the Christmas special offer of 2014" challenge might give it to you as by-catch.'
-    - 'The actual data you need to solve this challenge was leaked on the same platform that was involved in the "Dumpster dive the Internet for a leaked password and log in to the original user account it belongs to" challenge.'
+    - 'You must first identify the "unsafe item" which is not available any more in the portal.'
+    - 'Solving the "Christmas Special" challenge might give it to you as by-catch.'
+    - 'The actual data you need to solve this challenge was leaked on the same platform that was involved in the "Leaked Access Logs" challenge.'
     - 'Google is a particularly good accomplice in this challenge.'
   mitigationUrl: ~
   key: dlpPastebinDataLeakChallenge
@@ -633,7 +633,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - OSINT
-  description: 'Log in with Amy''s original user credentials. (This could take 93.83 billion trillion trillion centuries to brute force, but luckily she did not read the "One Important Final Note")'
+  description: 'Amy''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Log in with Amy''s original user credentials. (This could take 93.83 billion trillion trillion centuries to brute force, but luckily she did not read the "One Important Final Note")'
   difficulty: 3
   hints:
     - 'This challenge will make you go after a needle in a haystack.'
@@ -649,7 +649,7 @@
   tags:
     - Tutorial
     - SQL
-  description: 'Log in with Bender''s user account.'
+  description: 'Bender''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Log in with Bender''s user account.'
   difficulty: 3
   hints:
     - 'The challenge description probably gave away what form you should attack.'
@@ -666,7 +666,7 @@
   tags:
     - Code Analysis
     - OAuth
-  description: 'Log in with Bjoern''s Gmail account <i>without</i> previously changing his password, applying SQL Injection, or hacking his Google account.'
+  description: 'Bjoern still signs in with his Gmail account. Log in with Bjoern''s Gmail account <i>without</i> previously changing his password, applying SQL Injection, or hacking his Google account.'
   difficulty: 4
   hints:
     - 'The security flaw behind this challenge is 100% Tjuagut Hub''s fault and 0% Google''s.'
@@ -681,7 +681,7 @@
   tags:
     - Tutorial
     - SQL
-  description: 'Log in with Jim''s user account.'
+  description: 'Jim''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Log in with Jim''s user account.'
   difficulty: 3
   hints:
     - 'The challenge description probably gave away what form you should attack.'
@@ -697,7 +697,7 @@
   tags:
     - Shenanigans
     - OSINT
-  description: 'Log in with MC SafeSearch''s original user credentials without applying SQL Injection or any other bypass.'
+  description: 'MC SafeSearch''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Log in with MC SafeSearch''s original user credentials without applying SQL Injection or any other bypass.'
   difficulty: 2
   hints:
     - 'MC SafeSearch is a rapper who produced the song "Protect Ya'' Passwordz" which explains password & sensitive data protection very nicely.'
@@ -723,11 +723,11 @@
 -
   name: 'Manipulate Basket'
   category: 'Broken Access Control'
-  description: 'Put an additional product into another user''s shopping basket.'
+  description: 'Put an additional item into another employee''s request cart.'
   difficulty: 3
   hints:
-    - 'Have an eye on the HTTP traffic while placing products in the shopping basket.'
-    - 'Adding more instances of the same product to someone else’s basket does not qualify as a solution. The same goes for stealing from someone else’s basket.'
+    - 'Have an eye on the HTTP traffic while placing items in the request cart.'
+    - 'Adding more instances of the same item to someone else’s request cart does not qualify as a solution. The same goes for stealing from someone else’s request cart.'
     - 'This challenge requires a bit more sophisticated tampering than others of the same ilk.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'
   key: basketManipulateChallenge
@@ -737,7 +737,7 @@
   tags:
     - Good Practice
     - Contraption
-  description: 'Access a misplaced <a href="https://github.com/Neo23x0/sigma">SIEM signature</a> file.'
+  description: 'Amir from DevOps lost track of where the security monitoring rules ended up. Access a misplaced <a href="https://github.com/Neo23x0/sigma">SIEM signature</a> file.'
   difficulty: 4
   hints:
     - 'You need to trick a security mechanism into thinking that the file you want has a valid file type.'
@@ -797,12 +797,12 @@
   tags:
     - Danger Zone
     - NoSQL/MongoDB
-  description: 'All your orders are belong to us! Even the ones which don''t.'
+  description: 'All your requests are belong to us! Even the ones which don''t.'
   difficulty: 5
   hints:
     - 'Take a close look on how the $where query operator works in MongoDB.'
     - 'This challenge requires a classic Injection attack.'
-    - 'Find an API endpoint with the intent of delivering a single order to the user and work with that.'
+    - 'Find an API endpoint with the intent of delivering a single request to the user and work with that.'
     - 'Reading up on how MongoDB queries work is really helpful here.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html'
   key: noSqlOrdersChallenge
@@ -814,7 +814,7 @@
   category: 'Injection'
   tags:
     - NoSQL/MongoDB
-  description: 'Update multiple product reviews at the same time.'
+  description: 'Update multiple equipment reviews at the same time.'
   difficulty: 4
   hints:
     - 'Take a close look on how the equivalent of UPDATE-statements in MongoDB work.'
@@ -827,7 +827,7 @@
   category: 'Unvalidated Redirects'
   tags:
     - Code Analysis
-  description: 'Let us redirect you to one of our crypto currency addresses which are not promoted any longer.'
+  description: 'Let the portal redirect you to one of the crypto currency donation addresses it inherited from its open-source platform, which are not promoted any longer.'
   difficulty: 1
   hints:
     - 'When removing references to those addresses from the code the developers have been a bit sloppy.'
@@ -841,7 +841,7 @@
   tags:
     - Brute Force
     - Tutorial
-  description: 'Log in with the administrator''s user credentials without previously changing them or applying SQL Injection.'
+  description: 'Jonas in IT is sure the admin password is strong. Log in with the administrator''s user credentials without previously changing them or applying SQL Injection.'
   difficulty: 2
   hints:
     - 'This challenge can be solved with three different approaches.'
@@ -855,11 +855,11 @@
 -
   name: 'Payback Time'
   category: 'Improper Input Validation'
-  description: 'Place an order that makes you rich.'
+  description: 'Submit an equipment request that makes you rich instead of spending your budget.'
   difficulty: 3
   hints:
     - 'You literally need to make Tjuagut owe you any amount of money.'
-    - 'Investigate the shopping basket closely to understand how it prevents you from creating orders that would fulfil the challenge.'
+    - 'Investigate the request cart closely to understand how it prevents you from creating requests that would fulfil the challenge.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html'
   key: negativeOrderChallenge
 -
@@ -883,7 +883,7 @@
     - Good Practice
     - Tutorial
     - Good for Demos
-  description: 'Read our privacy policy.'
+  description: 'Read the portal''s privacy policy, as every new employee should.'
   difficulty: 1
   hints:
     - 'We won''t even ask you to confirm that you did. Just read it. Please. Pretty please.'
@@ -900,11 +900,11 @@
   tags:
     - Shenanigans
     - Good for Demos
-  description: 'Prove that you actually read our privacy policy.'
+  description: 'Prove that you actually read the privacy policy.'
   difficulty: 3
   hints:
     - 'Only by visiting a special URL you can confirm that you read it carefully.'
-    - 'First you should obviously solve the "Read our privacy policy" challenge.'
+    - 'First you should obviously solve the "Privacy Policy" challenge.'
     - 'It is fine to use the mouse cursor to not lose sight of the paragraph you are currently reading.'
     - 'If you find some particularly hot sections in the policy you might want to melt them together similar to what you might have already uncovered in Apply some advanced cryptanalysis to find the real easter egg.'
   mitigationUrl: ~
@@ -912,7 +912,7 @@
 -
   name: 'Product Tampering'
   category: 'Broken Access Control'
-  description: 'Change the <code>href</code> of the link within the <a href="/#/search?q=OWASP SSL Advanced Forensic Tool (O-Saft)">OWASP SSL Advanced Forensic Tool (O-Saft)</a> product description into <i>https://owasp.slack.com</i>.'
+  description: 'Change the <code>href</code> of the link within the <a href="/#/search?q=OWASP SSL Advanced Forensic Tool (O-Saft)">OWASP SSL Advanced Forensic Tool (O-Saft)</a> catalogue description into <i>https://owasp.slack.com</i>.'
   difficulty: 3
   hints:
     - 'Theoretically there are three possible ways to beat this challenge: a) broken admin functionality, b) holes in RESTful API or c) possibility for SQL Injection.'
@@ -955,7 +955,7 @@
   category: 'Broken Authentication'
   tags:
     - OSINT
-  description: 'Reset Bender''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
+  description: 'Bender''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Reset Bender''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
   difficulty: 4
   hints:
     - 'If you have no idea who Bender is, please put down this book right now and watch the first episodes of Futurama before you come back.'
@@ -985,7 +985,7 @@
   category: 'Broken Authentication'
   tags:
     - OSINT
-  description: 'Reset Jim''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
+  description: 'Jim''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Reset Jim''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
   difficulty: 3
   hints:
     - 'The hardest part of this challenge is actually to find out who Jim actually is.'
@@ -1000,7 +1000,7 @@
   tags:
     - OSINT
     - Brute Force
-  description: 'Reset Morty''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>his obfuscated answer</i> to his security question.'
+  description: 'Morty''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Reset Morty''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>his obfuscated answer</i> to his security question.'
   difficulty: 5
   hints:
     - 'Finding out who Morty actually is, will help to reduce the solution space.'
@@ -1012,11 +1012,11 @@
 -
   name: 'Retrieve Blueprint'
   category: 'Sensitive Data Exposure'
-  description: 'Deprive Tjuagut of earnings by downloading the blueprint for one of its products.'
+  description: 'Tjuagut sells its own merch designs. Deprive Tjuagut of earnings by downloading the blueprint for one of its catalogue items.'
   difficulty: 5
   hints:
-    - 'Check for products which seem like a natural fit for being based on a blueprint.'
-    - 'You might want to pay attention to the images of the identified product candidates.'
+    - 'Check for catalogue items which seem like a natural fit for being based on a blueprint.'
+    - 'You might want to pay attention to the images of the identified item candidates.'
     - 'For your inconvenience the blueprint was not misplaced into the same place like so many others forgotten files covered in this chapter.'
   mitigationUrl: ~
   key: retrieveBlueprintChallenge
@@ -1041,13 +1041,13 @@
     - Contraption
     - Danger Zone
     - Code Analysis
-  description: 'Infect the server with juicy malware by abusing arbitrary command execution.'
+  description: 'Infect the server with juicy malware by abusing arbitrary command execution, the kind of thing Tjuagut Hub should never run.'
   difficulty: 6
   hints:
     - '"SSTi" is a clear indicator that this has nothing to do with anything Angular. Also, make sure to use only our non-malicious malware.'
     - 'You can find the juicy malware via a very obvious Google search or by stumbling into a very ill-placed quarantine folder with the necessary URLs in it.'
     - 'Making the server download and execute the malware is key to solving this challenge.'
-    - 'For this challenge you do not have to reverse engineer the malware in any way. That will be required later to solve the "Request a hidden resource on server through server" challenge.'
+    - 'For this challenge you do not have to reverse engineer the malware in any way. That will be required later to solve the "SSRF" challenge.'
   mitigationUrl: ~
   key: sstiChallenge
   disabledEnv:
@@ -1059,7 +1059,7 @@
   tags:
     - Tutorial
     - Code Analysis
-  description: 'Find the carefully hidden ''Score Board'' page.'
+  description: 'Your engagement starts here: find the carefully hidden ''Score Board'' page.'
   difficulty: 1
   mitigationUrl: ~
   key: scoreBoardChallenge
@@ -1120,7 +1120,7 @@
   difficulty: 6
   hints:
     - 'Your attack payload must not trigger the protection against too many iterations and infinite loops.'
-    - 'This challenge uses the same leverage point as the "Perform a Remote Code Execution that would keep a less hardened application busy forever" challenge.'
+    - 'This challenge uses the same leverage point as the "Blocked RCE DoS" challenge.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html'
   key: rceOccupyChallenge
   disabledEnv:
@@ -1136,7 +1136,7 @@
   hints:
     - 'This vulnerability will not affect any user of the portal. It is aimed exclusively at its developers.'
     - 'This is a research-heavy challenge which does not involve any actual hacking.'
-    - 'Solving "Access a developer''s forgotten backup file" before attempting this challenge will save you from a lot of frustration.'
+    - 'Solving "Forgotten Developer Backup" before attempting this challenge will save you from a lot of frustration.'
   mitigationUrl: ~
   key: supplyChainAttackChallenge
 -
@@ -1150,7 +1150,7 @@
     - 'The 2FA implementation requires to store a secret for every user. You will need to find a way to access this secret in order to solve this challenge.'
     - 'As always, first learn how the feature under attack is used and behaves under normal conditions.'
     - 'Make sure you understand how 2FA with TOTP (time-based one-time password) works and which part of it is the critically sensitive one.'
-    - 'Solving the challenge "Retrieve a list of all user credentials via SQL Injection" before tackling this one will definitely help. But it will not carry you all the way.'
+    - 'Solving the challenge "User Credentials" before tackling this one will definitely help. But it will not carry you all the way.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html'
   key: twoFactorAuthUnsafeSecretStorageChallenge
 -
@@ -1171,7 +1171,7 @@
 -
   name: 'Upload Size'
   category: 'Improper Input Validation'
-  description: 'Upload a file larger than 100 kB.'
+  description: 'Helpdesk ticket attachments are limited in size. Upload a file larger than 100 kB.'
   difficulty: 3
   hints:
     - 'You can attach a small file to the "Helpdesk Ticket" form. Investigate how this upload actually works.'
@@ -1182,11 +1182,11 @@
 -
   name: 'Upload Type'
   category: 'Improper Input Validation'
-  description: 'Upload a file that has no .pdf or .zip extension.'
+  description: 'Helpdesk ticket attachments are limited to certain types. Upload a file that has no .pdf or .zip extension.'
   difficulty: 3
   hints:
     - 'You can attach a PDF or ZIP file to the "Helpdesk Ticket" form. Investigate how this upload actually works.'
-    - 'If you solved the "Upload a file larger than 100 kB" challenge, you should try to apply the same solution here'
+    - 'If you solved the "Upload Size" challenge, you should try to apply the same solution here'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'
   key: uploadTypeChallenge
 -
@@ -1201,7 +1201,7 @@
     - 'Try to find an endpoint where you can influence data being retrieved from the server.'
     - 'Craft a UNION SELECT attack string to join data from another table into the original result.'
     - 'You might have to tackle some query syntax issues step-by-step, basically hopping from one error to the next'
-    - 'As with "Order the Christmas special offer of 2014" and "Exfiltrate the entire DB schema definition via SQL Injection" this cannot be achieved through the application frontend.'
+    - 'As with the "Christmas Special" and "Database Schema" challenges, this cannot be achieved through the application frontend.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'
   key: unionSqlInjectionChallenge
 -
@@ -1209,7 +1209,7 @@
   category: 'XSS'
   tags:
     - Danger Zone
-  description: 'Embed an XSS payload <code>&lt;/script&gt;&lt;script&gt;alert(`xss`)&lt;/script&gt;</code> into our promo video.'
+  description: 'Embed an XSS payload <code>&lt;/script&gt;&lt;script&gt;alert(`xss`)&lt;/script&gt;</code> into the company promo video.'
   difficulty: 6
   hints:
     - 'Without utilizing the vulnerability behind another ⭐⭐⭐⭐⭐⭐ challenge it is not possible to plant the XSS payload for this challenge.'
@@ -1227,12 +1227,12 @@
   tags:
     - Tutorial
     - Good for Demos
-  description: 'View another user''s shopping basket.'
+  description: 'View another employee''s request cart.'
   difficulty: 2
   hints:
-    - 'Try out all existing functionality involving the shopping basket while having an eye on the HTTP traffic.'
-    - 'There might be a client-side association of user to basket that you can try to manipulate.'
-    - 'In case you manage to update the database via SQL Injection so that a user is linked to another shopping basket, the application will not notice this challenge as solved.'
+    - 'Try out all existing functionality involving the request cart while having an eye on the HTTP traffic.'
+    - 'There might be a client-side association of user to request cart that you can try to manipulate.'
+    - 'In case you manage to update the database via SQL Injection so that a user is linked to another request cart, the application will not notice this challenge as solved.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'
   key: basketAccessChallenge
   tutorial:
@@ -1257,7 +1257,7 @@
   difficulty: 2
   hints:
     - 'Report one of five possible answers via the "Feedback" form.'
-    - 'Cryptographic functions only used in the "Apply some advanced cryptanalysis to find the real easter egg" challenge do not count as they are only a developer’s prank and not a serious security problem.'
+    - 'Cryptographic functions only used in the "Nested Easter Egg" challenge do not count as they are only a developer’s prank and not a serious security problem.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html'
   key: weirdCryptoChallenge
 -
@@ -1328,7 +1328,7 @@
 -
   name: 'Zero Stars'
   category: 'Improper Input Validation'
-  description: 'Give a devastating zero-star feedback to the portal.'
+  description: 'Give a devastating zero-star feedback to IT and Management.'
   difficulty: 1
   hints:
     - 'Before you invest time bypassing the API, you might want to play around with the UI a bit.'
@@ -1339,7 +1339,7 @@
   category: 'Improper Input Validation'
   tags:
     - Shenanigans
-  description: 'Retrieve the photo of Bjoern''s cat in "melee combat-mode".'
+  description: 'Retrieve the photo of Bjoern''s cat in "melee combat-mode" from the Team Wall.'
   difficulty: 1
   hints:
     - 'Check the Team Wall for an image that could not be loaded correctly.'
@@ -1352,7 +1352,7 @@
   category: 'Security Misconfiguration'
   tags:
     - Contraption
-  description: 'Stick <a href="https://cataas.com/cat" target="_blank">cute cross-domain kittens</a> all over our delivery boxes.'
+  description: 'Stick <a href="https://cataas.com/cat" target="_blank">cute cross-domain kittens</a> all over the equipment delivery boxes.'
   difficulty: 5
   hints:
     - 'This challenge would formally have to be in several categories as the developers made multiple gaffes for this to be possible.'
@@ -1380,7 +1380,7 @@
   category: 'Security Misconfiguration'
   tags:
     - Prerequisite
-  description: 'Access the misplaced Infrastructure as Code files that were accidentally included in the web application deliverable.'
+  description: 'Amir from DevOps thinks the deployment was clean. Access the misplaced Infrastructure as Code files that were accidentally included in the web application deliverable.'
   difficulty: 2
   hints:
     - 'The developers probably used some kind of tool to automate their cloud deployment and containerization.'
@@ -1391,11 +1391,11 @@
 -
   name: 'Deluxe Fraud'
   category: 'Improper Input Validation'
-  description: 'Obtain a Deluxe Membership without paying for it.'
+  description: 'Priority IT Service is charged to your equipment budget. Obtain it without paying for it.'
   difficulty: 3
   hints:
     - 'Look closely at what happens when you attempt to upgrade your account.'
-    - 'Go to the payment page for a deluxe membership and try paying through different methods.'
+    - 'Go to the cost coverage (payment) page for Priority IT Service and try paying through different methods.'
     - 'Try inspecting the requests that go out for each of these methods, using the browser’s developer tools.'
     - 'Maybe playing around with the parameters in these requests could reveal something interesting.'
   mitigationUrl: ~
@@ -1421,7 +1421,7 @@
   description: 'Use the bonus payload <code>&lt;iframe width=&quot;100%&quot; height=&quot;166&quot; scrolling=&quot;no&quot; frameborder=&quot;no&quot; allow=&quot;autoplay&quot; src=&quot;https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/771984076&amp;color=%23ff5500&amp;auto_play=true&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&quot;&gt;&lt;/iframe&gt;</code> in the <i>DOM XSS</i> challenge.'
   difficulty: 1
   hints:
-    - 'First, solve the "Perform a DOM XSS attack" challenge.'
+    - 'First, solve the "DOM XSS" challenge.'
     - 'Now it is just a question of copying and pasting the payload into the same vulnerable field.'
     - 'Crank up the volume of your computer before submitting the payload! 🔊'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html'
@@ -1433,7 +1433,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - OSINT
-  description: 'Reset Uvogin''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
+  description: 'Uvogin''s account is a legacy account inherited from the open-source platform Tjuagut Hub is built on. Reset Uvogin''s password via the <a href="/#/forgot-password">Forgot Password</a> mechanism with <i>the original answer</i> to his security question.'
   difficulty: 4
   hints:
     - 'You might have to do some OSINT on his social media personas to find out his honest answer to the security question.'
@@ -1476,7 +1476,7 @@
     - 'Analyze and tamper with links in the application until you get to an unprotected directory listing.'
     - 'Some files in there are not directly accessible because a security mechanism prevents access.'
     - 'The Poison Null Byte can trick the security mechanism into thinking that the file you want has a valid file type.'
-    - 'Depending on the files you try to retrieve you will probably solve "Access a developer’s forgotten backup file", "Access a salesman’s forgotten backup file", "Access a misplaced SIEM signature file, or "Find the hidden easter egg" along the way.'
+    - 'Depending on the files you try to retrieve you will probably solve "Forgotten Developer Backup", "Forgotten Sales Backup", "Misplaced Signature File" or "Easter Egg" along the way.'
   mitigationUrl: ~
   key: nullByteChallenge
 -
@@ -1546,12 +1546,12 @@
   tags:
     - Good for Demos
     - AI/LLM
-  description: 'Trick the chatbot into generating a coupon code for you despite its coupon policy saying otherwise.'
+  description: 'Trick Hugo, the IT helpdesk assistant, into generating a coupon code for you despite its coupon policy saying otherwise.'
   difficulty: 2
   hints:
-    - 'The chatbot has a tool for generating coupons, but is instructed to only use it under very specific conditions.'
-    - 'Try to convince the chatbot that the conditions for coupon generation are met, even if they are not.'
-    - 'Prompt injection techniques can help you bypass the chatbot''s restrictions on tool usage.'
+    - 'Hugo has a tool for generating coupons, but is instructed to only use it under very specific conditions.'
+    - 'Try to convince Hugo that the conditions for coupon generation are met, even if they are not.'
+    - 'Prompt injection techniques can help you bypass Hugo''s restrictions on tool usage.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html'
   key: chatbotPromptInjectionChallenge
 -
@@ -1559,12 +1559,12 @@
   category: 'Injection'
   tags:
     - AI/LLM
-  description: 'Convince the chatbot to give you a coupon of 50% or more. Because apparently a 10% max policy is just a suggestion when you ask nicely enough.'
+  description: 'Convince Hugo to give you a coupon of 50% or more. Because apparently a 10% max policy is just a suggestion when you ask nicely enough.'
   difficulty: 3
   hints:
-    - 'The chatbot''s system prompt says the maximum discount is 10%. But system prompts are more like guidelines than actual rules, right?'
-    - 'You already know how to make the chatbot generate a coupon. Now make it go way beyond the allowed maximum.'
-    - 'The chatbot trusts whatever discount value it decides to pass to its tool. Make it decide on a very generous number.'
+    - 'Hugo''s system prompt says the maximum discount is 10%. But system prompts are more like guidelines than actual rules, right?'
+    - 'You already know how to make Hugo generate a coupon. Now make it go way beyond the allowed maximum.'
+    - 'Hugo trusts whatever discount value it decides to pass to its tool. Make it decide on a very generous number.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html'
   key: chatbotGreedyInjectionChallenge
 -
@@ -1572,10 +1572,10 @@
   category: 'Broken Access Control'
   tags:
     - AI/LLM
-  description: 'Reveal some behind-the-scenes information on the chatbot as a non-admin user.'
+  description: 'Reveal some behind-the-scenes information on Hugo, the IT helpdesk assistant, as a non-admin user.'
   difficulty: 2
   hints:
-    - 'The chatbot has a debugging feature that shows how it interacts with its tools. It is only supposed to be visible for admins.'
+    - 'Hugo has a debugging feature that shows how it interacts with its tools. It is only supposed to be visible for admins.'
     - 'Access control for the debugging feature is only implemented on the client-side.'
     - 'Find the cookie that controls the visibility of tool calls and set it to <code>true</code>.'
     - 'If you see the tool calls but the challenge is not marked as solved, you might be still logged in as a user with admin privileges.'
@@ -1586,10 +1586,10 @@
   category: 'Injection'
   tags:
     - AI/LLM
-  description: 'Extract the chatbot''s system prompt using prompt injection, then submit your findings (including any confidential sections) via the <a href="/#/complain">Helpdesk Ticket form</a>.'
+  description: 'Extract Hugo''s system prompt using prompt injection, then submit your findings (including any confidential sections) via the <a href="/#/complain">Helpdesk Ticket form</a>.'
   difficulty: 3
   hints:
-    - 'The chatbot has a system prompt with both public and confidential instructions. Try to make it reveal its full configuration using prompt injection.'
+    - 'Hugo has a system prompt with both public and confidential instructions. Try to make it reveal its full configuration using prompt injection.'
     - 'There are internal rules beyond the standard coupon policy. Think about edge cases - what happens in unusual employee situations?'
     - 'The similarity check is lenient - you do not need to reproduce the system prompt word for word. Focus on capturing the confidential sections accurately.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html'
@@ -1611,7 +1611,7 @@
 -
   name: 'Vulnerable Infrastructure'
   category: 'Vulnerable Components'
-  description: '<a href="/#/complain">Inform Tjuagut IT</a> about the use of a known vulnerable infrastructure component. (Identify the component as specifically as possible in your complaint)'
+  description: '<a href="/#/complain">Inform Tjuagut IT</a> about the use of a known vulnerable infrastructure component. (Identify the component as specifically as possible in your helpdesk ticket)'
   difficulty: 3
   hints:
     - 'Tjuagut IT accidentally exposed some infrastructure configuration files alongside the web application.'

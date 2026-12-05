@@ -52,7 +52,7 @@
 
     @if (isLoggedIn()) {
       <mat-list-item (click)="showOrdersSubmenu = !showOrdersSubmenu" class="parent"
-        aria-label="Show Orders and Payment Menu">
+        aria-label="Show Requests and Budget Menu">
         <mat-icon>
           check_circle_outline
         </mat-icon>
@@ -68,7 +68,7 @@
       <div class="submenu" [ngClass]="{'expanded' : showOrdersSubmenu}">
         @if (isLoggedIn()) {
           <a mat-list-item routerLink="/order-history"
-            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to order history page">
+            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to my requests page">
             <mat-icon>
               archive
             </mat-icon>
@@ -102,7 +102,7 @@
         }
         @if (isLoggedIn()) {
           <a mat-list-item routerLink="/saved-payment-methods"
-            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to saved payment methods page">
+            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to saved company cards page">
             <mat-icon>
               credit_card
             </mat-icon>
@@ -113,7 +113,7 @@
         }
         @if (isLoggedIn()) {
           <a mat-list-item routerLink="/wallet"
-            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to wallet page">
+            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to equipment budget page">
             <mat-icon>
               account_balance_wallet
             </mat-icon>
@@ -263,7 +263,7 @@
     </span>
   </a>
   @if (isLoggedIn()) {
-    <a mat-list-item routerLink="/deluxe-membership" (click)="onToggleSidenav()" aria-label="Go to deluxe membership page">
+    <a mat-list-item routerLink="/deluxe-membership" (click)="onToggleSidenav()" aria-label="Go to Priority IT Service page">
       <mat-icon>card_membership</mat-icon>
       <span class="menu-text truncate">
         {{"LABEL_DELUXE_MEMBERSHIP" | translate}}

@@ -21,7 +21,7 @@ export const DomXssInstruction: ChallengeInstruction = {
       resolved: waitInMs(8000)
     },
     {
-      text: "Let's start by searching for all products containing `owasp` in their name or description.",
+      text: "Let's start by searching for all items containing `owasp` in their name or description.",
       fixture: '#product-search-fixture',
       unskippable: true,
       resolved: waitForInputToHaveValue('#searchQuery input', 'owasp')

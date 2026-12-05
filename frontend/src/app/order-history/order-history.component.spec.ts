@@ -232,8 +232,8 @@ describe('AccountingComponent', () => {
             const trackSpy = vi.spyOn(comp, 'trackOrder').mockImplementation(() => { })
             const printSpy = vi.spyOn(comp, 'openConfirmationPDF').mockImplementation(() => { })
             const compiled: HTMLElement = f.nativeElement
-            const trackBtn = compiled.querySelector('button[aria-label="Track Your Order"]') as HTMLButtonElement
-            const printBtn = compiled.querySelector('button[aria-label="Print order confirmation"]') as HTMLButtonElement
+            const trackBtn = compiled.querySelector('button[aria-label="Track Your Request"]') as HTMLButtonElement
+            const printBtn = compiled.querySelector('button[aria-label="Print request confirmation"]') as HTMLButtonElement
             expect(trackBtn).toBeTruthy()
             expect(printBtn).toBeTruthy()
             trackBtn.click()

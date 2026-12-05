@@ -23,14 +23,14 @@ export const ReflectedXssInstruction: ChallengeInstruction = {
     },
     {
       text:
-          'Start by going to your saved addresses. You can find them by clicking on "Account" in the navigation bar, then on Orders & Payment, and then on My saved addresses.',
+          'Start by going to your delivery locations. You can find them by clicking on "Account" in the navigation bar, then on Requests & Budget, and then on My delivery locations.',
       fixture: 'app-navbar',
       unskippable: true,
       resolved: waitForAngularRouteToBeVisited('address/saved')
     },
     {
       text:
-          'Add a new address.',
+          'Add a new delivery location.',
       fixture: 'app-navbar',
       unskippable: true,
       resolved: waitForAngularRouteToBeVisited('address/create')
@@ -58,14 +58,14 @@ export const ReflectedXssInstruction: ChallengeInstruction = {
     },
     {
       text:
-          'Hmmm, that did not seem to work :/. We might want to try another part of the website. Let us explore the order and payment pages. First, place an order. You can add any item to your basket and complete the purchase.',
+          'Hmmm, that did not seem to work :/. We might want to try another part of the website. Let us explore the request and cost coverage pages. First, submit an equipment request. You can add any item to your request and complete the submission.',
       fixture: 'app-navbar',
       unskippable: true,
       resolved: waitForAngularRouteToBeVisited('order-completion')
     },
     {
       text:
-          'Have a look at the Track Orders page.',
+          'Have a look at the Track Requests page.',
       fixture: 'app-navbar',
       unskippable: true,
       resolved: waitForAngularRouteToBeVisited('track-result')

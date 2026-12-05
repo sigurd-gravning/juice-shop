@@ -406,16 +406,16 @@ describe('SidenavComponent', () => {
         it('should render the orders-and-payment parent and expand its submenu on click', () => {
             localStorage.setItem('token', 'token')
             fixture.detectChanges()
-            const parent = (fixture.nativeElement as HTMLElement).querySelector('[aria-label="Show Orders and Payment Menu"]') as HTMLElement
+            const parent = (fixture.nativeElement as HTMLElement).querySelector('[aria-label="Show Requests and Budget Menu"]') as HTMLElement
             expect(parent).toBeTruthy()
             parent.click()
             fixture.detectChanges()
             const compiled: HTMLElement = fixture.nativeElement
-            expect(compiled.querySelector('a[aria-label="Go to order history page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to my requests page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to hardware return page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to saved address page"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to saved payment methods page"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to wallet page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to saved company cards page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to equipment budget page"]')).toBeTruthy()
             localStorage.removeItem('token')
         })
 
@@ -442,7 +442,7 @@ describe('SidenavComponent', () => {
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('a[aria-label="Logout"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to helpdesk ticket page"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to deluxe membership page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to Priority IT Service page"]')).toBeTruthy()
             localStorage.removeItem('token')
         })
 
@@ -452,7 +452,7 @@ describe('SidenavComponent', () => {
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('a[aria-label="Logout"]')).toBeNull()
             expect(compiled.querySelector('a[aria-label="Go to helpdesk ticket page"]')).toBeNull()
-            expect(compiled.querySelector('a[aria-label="Go to deluxe membership page"]')).toBeNull()
+            expect(compiled.querySelector('a[aria-label="Go to Priority IT Service page"]')).toBeNull()
         })
 
         it('should always render contact, AI chat, about and photo wall entries', () => {

@@ -1,53 +1,44 @@
 # Legal Information
 
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
-eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
-voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
-clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
-amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,
-sed diam voluptua. At vero eos et accusam et justo duo dolores et ea
-rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem
-ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing
-elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna
-aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo
-dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus
-est Lorem ipsum dolor sit amet.
+These terms apply to everyone who uses Tjuagut Hub, the internal portal of
+Tjuagut Consulting AS, Oslo.
 
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse
-molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero
-eros et accumsan et iusto odio dignissim qui blandit praesent luptatum
-zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum
-dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
-euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+## Who may use the portal
 
-Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper
-suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem
-vel eum iriure dolor in hendrerit in vulputate velit esse molestie
-consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et
-accumsan et iusto odio dignissim qui blandit praesent luptatum zzril
-delenit augue duis dolore te feugait nulla facilisi.
+Tjuagut Hub is for employees, hired consultants and approved contractors of
+Tjuagut Consulting AS. Your account is personal. Do not share your
+credentials, and tell the IT helpdesk right away if you think someone else
+has used your account.
 
-## Terms of Use
+## Equipment and budgets
 
-Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet
-doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit
-amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
-tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad
-minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis
-nisl ut aliquip ex ea commodo consequat.
+Equipment requested through the portal remains the property of Tjuagut
+Consulting AS. It is charged to your personal equipment budget or to a
+company card, and must be returned through the Hardware Return page when you
+leave the company or when it is replaced. Budget codes are issued by Finance
+and may only be used for the purpose they were issued for.
 
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse
-molestie consequat, vel illum dolore eu feugiat nulla facilisis.
+## Content you post
 
-At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd
-gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem
-ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
-eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
-voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
-clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
-amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, At
-accusam aliquyam diam diam dolore dolores duo eirmod eos erat, et nonumy
-sed tempor et et invidunt justo labore Stet clita ea et gubergren, kasd
-magna no rebum. sanctus sea sed takimata ut vero voluptua. est Lorem
-ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur
+Feedback, equipment reviews and Team Wall posts must follow the employee
+handbook. Do not post confidential client information, personal data about
+colleagues without their consent, or anything you would not say in the
+office.
+
+## Personal data
+
+Tjuagut Consulting AS processes your personal data to run the portal, to
+deliver equipment and to provide IT support. Read the privacy policy for
+details on what we store, how long we keep it and how to request an export
+or erasure of your data.
+
+## Monitoring
+
+To keep the portal secure, IT logs access and changes. Logs are used for
+security and troubleshooting only and are deleted according to the IT
+retention policy.
+
+## Changes
+
+Tjuagut Consulting AS may change these terms. The latest version is always
+available in the portal.

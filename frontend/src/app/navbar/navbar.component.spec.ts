@@ -392,7 +392,7 @@ describe('NavbarComponent', () => {
 
             expect(document.body.querySelector('[aria-label="Go to user profile"]')).toBeTruthy()
             expect(document.body.querySelector('[aria-label="Go to accounting page"]')).toBeTruthy()
-            expect(document.body.querySelector('[aria-label="Show Orders and Payment Menu"]')).toBeTruthy()
+            expect(document.body.querySelector('[aria-label="Show Requests and Budget Menu"]')).toBeTruthy()
             expect(document.body.querySelector('[aria-label="Show Privacy and Security Menu"]')).toBeTruthy()
             expect(document.body.querySelector('[aria-label="Logout"]')).toBeTruthy()
 

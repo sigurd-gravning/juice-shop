@@ -21,7 +21,7 @@
           <p class="item-price">{{data.productData.price}}&curren;</p>
           @if (data.productData.points > 0) {
             <div matTooltip="{{ 'LABEL_BONUS' | translate }}"
-              aria-label="Bonus points when buying the product">
+              aria-label="Tjuagut points when requesting the item">
               <span class="fa-2x fa-layers fa-fw">
                 <i class="fas fa-crown" aria-hidden="true"></i>
                 <span class="fa-layers-counter fa-layers-bottom-left fa-2x warn-notification">{{ data.productData.points }}</span>
@@ -94,7 +94,7 @@
       <textarea [formField]="reviewForm.message" cols="50" matInput
         placeholder="{{'WRITE_REVIEW_PLACEHOLDER' | translate}}"
         matTextareaAutosize matAutosizeMinRows="2"
-      matAutosizeMaxRows="4" aria-label="Text field to review a product"></textarea>
+      matAutosizeMaxRows="4" aria-label="Text field to review an item"></textarea>
       <mat-hint align="end">{{reviewModel().message.length}}/{{maxReviewLength}}</mat-hint>
       @if (reviewForm.message().getError('maxLength')) {
         <mat-error>{{ 'MAX_TEXTAREA_LENGTH' | translate: { length: maxReviewLength } }}</mat-error>

@@ -43,13 +43,13 @@ export const LoginJimInstruction: ChallengeInstruction = {
     },
     {
       text:
-        "So, let's go find out Jim's email! Luckily the portal is very bad with privacy and leaks emails in different places, for instance in the product reviews.",
+        "So, let's go find out Jim's email! Luckily the portal is very bad with privacy and leaks emails in different places, for instance in the equipment reviews.",
       fixture: 'app-navbar',
       resolved: waitInMs(15000)
     },
     {
       text:
-        'Go back to the product list and click on some to open their details dialog which also hold the user reviews.',
+        'Go back to the equipment list and click on some to open their details dialog which also hold the user reviews.',
       fixture: '.fill-remaining-space',
       resolved: waitForAngularRouteToBeVisited('search')
     },

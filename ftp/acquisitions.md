@@ -2,18 +2,21 @@
 
 > This document is confidential! Do not distribute!
 
-Our company plans to acquire several competitors within the next year.
-This will have a significant stock market impact as we will elaborate in
-detail in the following paragraph:
+**Project Ravn: status for the board**
+Prepared by Marte Solberg (CEO) and Henrik Aasen (CFO)
 
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
-eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
-voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
-clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
-amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,
-sed diam voluptua. At vero eos et accusam et justo duo dolores et ea
-rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem
-ipsum dolor sit amet.
+Tjuagut Consulting is in exclusive talks about being acquired by a larger
+Nordic consultancy. In parallel, we plan to buy two smaller competitors
+within the next year to strengthen our energy and public-sector practices.
+Both deals depend on each other, so the timing has to stay secret.
 
-Our shareholders will be excited. It's true. No fake news.
+Next steps:
+
+- Due diligence data room opens for the buyer's lawyers next month.
+- Key employees are told only after signing. Until then, nobody outside
+  this distribution list may know.
+- Henrik prepares the revised valuation and the retention bonus model.
+- IT must make sure nothing about Project Ravn ends up on Tjuagut Hub.
+
+If this leaks before signing, the price drops and both smaller deals are
+off the table. Our shareholders will be excited. It's true. No fake news.

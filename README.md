@@ -7,7 +7,8 @@ Hugo, the IT helpdesk assistant.
 ![Tjuagut Hub equipment & merch portal](screenshots/tjuagut-hub.png)
 
 It is also **deliberately insecure**. Tjuagut Hub is a training target for internal security trainings and CTF
-events: players hack a realistic-feeling company system and collect flags along the way.
+events. Players act as security consultants hired by Tjuagut to assess the portal: each challenge is a finding to
+prove, often raised by one of the (fictional) employees, and flags are collected along the way.
 
 > :warning: **Never expose Tjuagut Hub to the internet or to an untrusted network.** It contains real, exploitable
 > vulnerabilities, including remote code execution when the safety mode is disabled. Run it locally, or in an isolated
@@ -71,6 +72,8 @@ notification.
   Point it at your running instance and give it the same key. The challenge API, the challenge names and the flag
   format are unchanged from Juice Shop, so it should work as-is (not yet tested against this fork). Hidden challenges
   are left out of the challenge list, so they should not be exported. Do a dry run before the event.
+- **Plan the event format.** [docs/event-guide.md](docs/event-guide.md) covers tracks, an AI policy for participants,
+  evidence requirements, scoring, themed missions and a setup checklist.
 - **Isolate players.** Several challenges change shared state or can crash the server. Give each player or team its
   own container.
 
