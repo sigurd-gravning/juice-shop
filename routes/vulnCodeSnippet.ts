@@ -11,6 +11,7 @@ import { getCodeChallenges } from '../lib/codingChallenges'
 import * as challengeUtils from '../lib/challengeUtils'
 import * as accuracy from '../lib/accuracy'
 import * as utils from '../lib/utils'
+import { challenges } from '../data/datacache'
 import { type ChallengeKey } from '@juice-shop/models/challenge'
 
 interface SnippetRequestBody {
@@ -31,6 +32,8 @@ const setStatusCode = (error: any) => {
   }
 }
 
+const isHiddenChallengeKey = (challengeKey: string) => utils.isChallengeHidden(challenges[challengeKey as ChallengeKey])
+
 export const retrieveCodeSnippet = async (challengeKey: string) => {
   const codeChallenges = await getCodeChallenges()
   if (codeChallenges.has(challengeKey)) {
@@ -41,7 +44,7 @@ export const retrieveCodeSnippet = async (challengeKey: string) => {
 
 export const serveCodeSnippet = () => async (req: Request<SnippetRequestBody, Record<string, unknown>, Record<string, unknown>>, res: Response, next: NextFunction) => {
   try {
-    const snippetData = await retrieveCodeSnippet(req.params.challenge)
+    const snippetData = isHiddenChallengeKey(req.params.challenge) ? null : await retrieveCodeSnippet(req.params.challenge)
     if (snippetData == null) {
       res.status(404).json({ status: 'error', error: `No code challenge for challenge key: ${req.params.challenge}` })
       return
@@ -55,7 +58,7 @@ export const serveCodeSnippet = () => async (req: Request<SnippetRequestBody, Re
 
 export const retrieveChallengesWithCodeSnippet = async () => {
   const codeChallenges = await getCodeChallenges()
-  return [...codeChallenges.keys()]
+  return [...codeChallenges.keys()].filter((key) => !isHiddenChallengeKey(key))
 }
 
 export const getVerdict = (vulnLines: number[], neutralLines: number[], selectedLines: number[]) => {
@@ -71,7 +74,7 @@ export const checkVulnLines = () => async (req: Request<Record<string, unknown>,
   const key = req.body.key
   let snippetData
   try {
-    snippetData = await retrieveCodeSnippet(key)
+    snippetData = isHiddenChallengeKey(key) ? null : await retrieveCodeSnippet(key)
     if (snippetData == null) {
       res.status(404).json({ status: 'error', error: `No code challenge for challenge key: ${key}` })
       return

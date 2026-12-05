@@ -67,12 +67,16 @@ const validatePreconditions = async ({ exitOnFailure = true } = {}) => {
   ])
   const asyncConditions = asyncResults.every(condition => condition)
 
-  const alchemyDomainReachable = await checkIfDomainReachable('https://www.alchemy.com/')
-  const alchemyEnvVarExists = checkIfEnvironmentVariableExists('ALCHEMY_API_KEY')
-  preconditionResults['https://www.alchemy.com/'] = alchemyDomainReachable
-  preconditionResults.ALCHEMY_API_KEY = alchemyEnvVarExists
-  if (!alchemyDomainReachable || !alchemyEnvVarExists) {
-    logger.info(`Check ${colors.bold('https://howto-web3.owasp-juice.shop')} for instructions on how to set up and configure the Alchemy API`)
+  // Web3 challenges hidden via challenges.hiddenTags do not need the Alchemy API
+  const web3Hidden = config.has('challenges.hiddenTags') && config.get<string[]>('challenges.hiddenTags').includes('Web3')
+  if (!web3Hidden) {
+    const alchemyDomainReachable = await checkIfDomainReachable('https://www.alchemy.com/')
+    const alchemyEnvVarExists = checkIfEnvironmentVariableExists('ALCHEMY_API_KEY')
+    preconditionResults['https://www.alchemy.com/'] = alchemyDomainReachable
+    preconditionResults.ALCHEMY_API_KEY = alchemyEnvVarExists
+    if (!alchemyDomainReachable || !alchemyEnvVarExists) {
+      logger.info(`Check ${colors.bold('https://howto-web3.owasp-juice.shop')} for instructions on how to set up and configure the Alchemy API`)
+    }
   }
   const llmApiUrl = config.get<string>('application.chatBot.llmApiUrl')
   const llmApiReachable = await checkIfDomainReachable(llmApiUrl)

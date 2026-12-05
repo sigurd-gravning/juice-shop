@@ -55,7 +55,7 @@ export const AdminSectionInstruction: ChallengeInstruction = {
       resolved: waitInMs(8000)
     },
     {
-      text: 'Close the side menu again.',
+      text: 'If the side menu is floating over the page, close it again.',
       fixture: '.appVersion',
       fixtureAfter: true,
       unskippable: true,

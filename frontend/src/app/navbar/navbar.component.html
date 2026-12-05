@@ -7,10 +7,12 @@
 
   <mat-toolbar-row class="navbar-row">
 
-    <button (click)="onToggleSidenav()" mat-icon-button class="nav-square-button" aria-label="Open Sidenav"
-      matTooltip="{{ 'SIDENAV_HINT' | translate }}" matTooltipPosition="below">
-      <mat-icon>menu</mat-icon>
-    </button>
+    @if (!sidenavDocked) {
+      <button (click)="onToggleSidenav()" mat-icon-button class="nav-square-button" aria-label="Open Sidenav"
+        matTooltip="{{ 'SIDENAV_HINT' | translate }}" matTooltipPosition="below">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
 
     <button mat-button routerLink="/search" class="buttons nav-home-button" aria-label="Back to homepage">
       <div id="homeButton">

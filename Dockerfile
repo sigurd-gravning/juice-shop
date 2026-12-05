@@ -23,18 +23,14 @@ RUN npm run sbom
 FROM gcr.io/distroless/nodejs24-debian13
 ARG BUILD_DATE
 ARG VCS_REF
-LABEL maintainer="Bjoern Kimminich <bjoern.kimminich@owasp.org>" \
-    org.opencontainers.image.title="OWASP Juice Shop" \
-    org.opencontainers.image.description="Probably the most modern and sophisticated insecure web application" \
-    org.opencontainers.image.authors="Bjoern Kimminich <bjoern.kimminich@owasp.org>" \
-    org.opencontainers.image.vendor="Open Worldwide Application Security Project" \
-    org.opencontainers.image.documentation="https://help.owasp-juice.shop" \
+LABEL org.opencontainers.image.title="Tjuagut Hub" \
+    org.opencontainers.image.description="Intentionally vulnerable intranet portal of the fictional Tjuagut Consulting AS, for internal security training (based on OWASP Juice Shop)" \
+    org.opencontainers.image.authors="Tjuagut Hub maintainers; OWASP Juice Shop by Bjoern Kimminich & contributors" \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.version="20.5.0" \
-    org.opencontainers.image.url="https://owasp-juice.shop" \
-    org.opencontainers.image.source="https://github.com/juice-shop/juice-shop" \
     org.opencontainers.image.revision=$VCS_REF \
     org.opencontainers.image.created=$BUILD_DATE
+ENV NODE_ENV=tjuagut
 WORKDIR /juice-shop
 COPY --from=installer --chown=65532:0 /juice-shop .
 USER 65532

@@ -307,6 +307,7 @@
 # Strong random passwords and no security questions on purpose: these users add realism, not new attack paths.
 -
   email: marte.solberg
+  username: msolberg
   password: '0wO7@nTc+*asCjm9S%?a^O0cnIQsOH*&'
   key: marteSolberg
   role: 'customer'
@@ -315,6 +316,7 @@
     rating: 4
 -
   email: henrik.aasen
+  username: haasen
   password: 'Xh?C^BUXp-HUEPBzzd5n5ueAGKQ7-yl&'
   key: henrikAasen
   role: 'customer'
@@ -323,6 +325,7 @@
     rating: 4
 -
   email: sofie.lindqvist
+  username: slindqvist
   password: '#^aaH^*5D4zxojS#7m!Su+ES5S-*f82B'
   key: sofieLindqvist
   role: 'customer'
@@ -331,11 +334,13 @@
     rating: 4
 -
   email: jonas.berg
+  username: jberg
   password: '9tM1O%AQ!S^?T6#Vk-Gmtp*Js5V=al_A'
   key: jonasBerg
   role: 'customer'
 -
   email: amir.haddad
+  username: ahaddad
   password: 'llxTGlL&pZP6G6bWIaWklEKobKhAhbPI'
   key: amirHaddad
   role: 'customer'
@@ -344,11 +349,13 @@
     rating: 3
 -
   email: kari.moen
+  username: kmoen
   password: '7=@!MQwVlY7I#oNmjcNr!uv?1zcF5Ikm'
   key: kariMoen
   role: 'customer'
 -
   email: eirik.dahl
+  username: edahl
   password: 'xsdiHeBnjEMNs=uOdNvoFr^0z+lC7XX3'
   key: eirikDahl
   role: 'customer'
@@ -357,6 +364,7 @@
     rating: 4
 -
   email: nora.vik
+  username: nvik
   password: '35rXoMf=nf*BXbUn4uxyNrSF2wUc@wkd'
   key: noraVik
   role: 'customer'
@@ -365,16 +373,19 @@
     rating: 4
 -
   email: lars.eriksen
+  username: leriksen
   password: 'qZ_IAv_qutot9U&g4F4@2rYNJDm#TVQ&'
   key: larsEriksen
   role: 'customer'
 -
   email: ingrid.nilsen
+  username: inilsen
   password: 'Eae7uyyor*+woQY%4e^_1bjf6@M1&^6s'
   key: ingridNilsen
   role: 'customer'
 -
   email: thomas.haugen
+  username: thaugen
   password: '=Dpq&3^?g_F*OGr1wrVMahFBljEKdI=q'
   key: thomasHaugen
   role: 'customer'
@@ -383,41 +394,49 @@
     rating: 3
 -
   email: silje.bakken
+  username: sbakken
   password: '_0?xY#fBf&z@WrmA5sOX0eVh+sP3MP&O'
   key: siljeBakken
   role: 'customer'
 -
   email: oskar.lie
+  username: olie
   password: 'q&7r&lwiENdVK#qY2Y?khP&nAcNE4iFa'
   key: oskarLie
   role: 'customer'
 -
   email: ida.johansen
+  username: ijohansen
   password: '0!^^74FQt?-51dIushWN+%+M?tIsFrCi'
   key: idaJohansen
   role: 'customer'
 -
   email: fatima.rahimi
+  username: frahimi
   password: 'JkwPJt@0UXtQ0L#_tQGKXn%dnnE%tiWk'
   key: fatimaRahimi
   role: 'customer'
 -
   email: magnus.strand
+  username: mstrand
   password: 'nOOgVXLyicc-RmBebt9yUAeSB_l+CXNo'
   key: magnusStrand
   role: 'customer'
 -
   email: emilie.holm
+  username: eholm
   password: '+7y1dQ2#RwV=JGpkHvq-R^zTs9IHJ=QK'
   key: emilieHolm
   role: 'customer'
 -
   email: kristoffer.moe
+  username: kmoe
   password: 'T%ZFS6wj&eFXR03+atdVV6=0Xl*r-wM9'
   key: kristofferMoe
   role: 'customer'
 -
   email: aleksander.nowak
+  username: anowak
   password: 'SUYRz!!??eFGffXaCL#%@gdMu&!*he+p'
   key: aleksanderNowak
   role: 'customer'
@@ -426,96 +445,115 @@
     rating: 4
 -
   email: hanna.berge
+  username: hberge
   password: 'ERrN0VrxGzw8Pm1sbHxsEtZzw2h@HeZx'
   key: hannaBerge
   role: 'customer'
 -
   email: mathias.lund
+  username: mlund
   password: 'vMLH5T9eqxn?3GAt8UgaM27ToE?=#@-='
   key: mathiasLund
   role: 'customer'
 -
   email: julie.kristiansen
+  username: jkristiansen
   password: 'HE0291+&r5vlgPXC3%#AVVB38QFrcxn='
   key: julieKristiansen
   role: 'customer'
 -
   email: daniel.ahmed
+  username: dahmed
   password: 'OvjZX_tSq?hARsugY_AvWvVw87H%CXz5'
   key: danielAhmed
   role: 'customer'
 -
   email: sara.pettersen
+  username: spettersen
   password: 'A6Q1iVD21W8^uWfLdUt7WBTV&F9mVLtW'
   key: saraPettersen
   role: 'customer'
 -
   email: vegard.solheim
+  username: vsolheim
   password: 'OHExcextLAu=8Rkqc0WjykgGTfzU*wVn'
   key: vegardSolheim
   role: 'customer'
 -
   email: camilla.hansen
+  username: chansen
   password: '3&_LUTtzyKGPRB++fmdFpq+rLz5@@NA='
   key: camillaHansen
   role: 'customer'
 -
   email: petter.aas
+  username: paas
   password: 'bX&fh7nrrW!8bwBGvTSRj^qFgoPZlj+l'
   key: petterAas
   role: 'customer'
 -
   email: linnea.sandvik
+  username: lsandvik
   password: 'luf%Rfyhxnak^9!*GQem@&LrftAaNHfA'
   key: linneaSandvik
   role: 'customer'
 -
   email: tone.larsen
+  username: tlarsen
   password: 'BzdT0fF2Hw_Un#0Ss8AcjqE-uPAGI!EL'
   key: toneLarsen
   role: 'customer'
 -
   email: bjornar.halvorsen
+  username: bhalvorsen
   password: 'qqes?W_&7^9R6ekBf_vQekPfbKC8JCPn'
   key: bjornarHalvorsen
   role: 'customer'
 -
   email: maria.olsen
+  username: molsen
   password: '5aVfwrb3eoUyXrNpb7YB10mNBdtum#TZ'
   key: mariaOlsen
   role: 'customer'
 -
   email: andreas.myhre
+  username: amyhre
   password: '96W4ote^-KWLMx&W839r%d32EGo^jCH2'
   key: andreasMyhre
   role: 'customer'
 -
   email: elin.fredriksen
+  username: efredriksen
   password: 'SaBl#h=jQ6#KHH-?bVcVfb*e8#DvM9^l'
   key: elinFredriksen
   role: 'customer'
 -
   email: jakob.ronning
+  username: jronning
   password: '2Y?OAtzA2V8&E#K#2=O6vTkQU9C3FbUL'
   key: jakobRonning
   role: 'customer'
 -
   email: mia.christensen
+  username: mchristensen
   password: 'PkIRW&++=hvL!D1#fc7FxWB+q=kAHzrh'
   key: miaChristensen
   role: 'customer'
 -
   email: hedda.engen
+  username: hengen
   password: 'V%EH00P5GE75Mmq!2ROc-Hbry@Hdh%WD'
   key: heddaEngen
   role: 'customer'
 -
   email: tobias.lunde
+  username: tlunde
   password: 'gTUg7D9H7uC8LdcEYh@JQ^4G2sQ*#a+J'
   key: tobiasLunde
   role: 'customer'
 -
   email: kasper.dale
+  username: kdale
   password: '0ymmV*#IZZmrHj9Up=vxmf3CNbQhLrXU'
   key: kasperDale
   role: 'customer'

@@ -218,6 +218,16 @@ export function getChallengeEnablementStatus (challenge: Challenge,
 
   return { enabled: true, disabledBecause: null }
 }
+
+// Challenges tagged with any of the configured challenges.hiddenTags are hidden and cannot be solved
+export function isChallengeHidden (challenge: { tags?: string | null } | null | undefined,
+  hiddenTags: string[] = config.has('challenges.hiddenTags') ? config.get<string[]>('challenges.hiddenTags') : []): boolean {
+  if (!challenge?.tags || hiddenTags.length === 0) {
+    return false
+  }
+  return challenge.tags.split(',').some((tag) => hiddenTags.includes(tag))
+}
+
 export function isChallengeEnabled (challenge: Challenge): boolean {
   const { enabled } = getChallengeEnablementStatus(challenge)
   return enabled

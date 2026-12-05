@@ -27,6 +27,9 @@ export const solveIf = function (challenge: any, criteria: () => any, isRestore:
 }
 
 export const solve = async function (challenge: ChallengeModel, isRestore = false, isCheating = false) {
+  if (utils.isChallengeHidden(challenge)) {
+    return
+  }
   challenge.solved = true
   const solvedChallenge = await challenge.save()
 
@@ -110,6 +113,9 @@ export const findChallengeById = (challengeId: number) => {
 
 export const solveFindIt = async function (key: ChallengeKey, isRestore: boolean = false) {
   const solvedChallenge = challenges[key]
+  if (utils.isChallengeHidden(solvedChallenge)) {
+    return
+  }
   await ChallengeModel.update({ codingChallengeStatus: 1 }, { where: { key, codingChallengeStatus: { [Op.lt]: 2 } } })
   logger.info(`${isRestore ? colors.grey('Restored') : colors.green('Solved')} 'Find It' phase of coding challenge ${colors.cyan(solvedChallenge.key)} (${solvedChallenge.name})`)
   if (!isRestore) {
@@ -122,6 +128,9 @@ export const solveFindIt = async function (key: ChallengeKey, isRestore: boolean
 
 export const solveFixIt = async function (key: ChallengeKey, isRestore: boolean = false) {
   const solvedChallenge = challenges[key]
+  if (utils.isChallengeHidden(solvedChallenge)) {
+    return
+  }
   await ChallengeModel.update({ codingChallengeStatus: 2 }, { where: { key } })
   logger.info(`${isRestore ? colors.grey('Restored') : colors.green('Solved')} 'Fix It' phase of coding challenge ${colors.cyan(solvedChallenge.key)} (${solvedChallenge.name})`)
   if (!isRestore) {

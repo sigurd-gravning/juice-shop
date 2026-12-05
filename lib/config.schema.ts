@@ -113,7 +113,8 @@ export const ChallengesSchema = z.object({
   xssBonusPayload: z.string(),
   safetyMode: z.enum(['enabled', 'disabled', 'auto']).optional(),
   csafHashValue: z.string(),
-  metricsIgnoredUserAgents: z.array(z.string()).optional()
+  metricsIgnoredUserAgents: z.array(z.string()).optional(),
+  hiddenTags: z.array(z.string()).optional()
 })
 
 export const HackingInstructorSchema = z.object({

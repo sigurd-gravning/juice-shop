@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { Component, EventEmitter, NgZone, type OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core'
+import { Component, EventEmitter, Input, NgZone, type OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core'
 import { environment } from '../../environments/environment'
 import { ChallengeService } from '../Services/challenge.service'
 import { UserService } from '../Services/user.service'
@@ -113,6 +113,7 @@ export class NavbarComponent implements OnInit {
   public shortKeyLang = 'placeholder'
   public itemTotal = 0
 
+  @Input() public sidenavDocked = false
   @Output() public sidenavToggle = new EventEmitter()
 
   ngOnInit (): void {

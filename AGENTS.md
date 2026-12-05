@@ -18,7 +18,7 @@ This repository is a **private fork** of OWASP Juice Shop that is being rebuilt 
 
 - **Reskin, not rewrite**: the existing 118 Juice Shop challenges and their vulnerable code are kept unchanged. The work re-themes everything around them (branding, theme, UI, texts, seed data) into the Tjuagut Hub equipment & merch portal. Never add new vulnerabilities, and never break an existing challenge: special products, seeded users, solve checks and tests must keep working.
 - **World**: `docs/tjuagut-world.md` describes the fictional company, people and setting. Keep names, the `tjuagut.example` domain and tone consistent with it.
-- **Branding config**: `config/tjuagut.yml` (run with `NODE_ENV=tjuagut`) and the `tjuagut` theme.
+- **Branding config**: `config/tjuagut.yml` and the `tjuagut` theme. It is the default when `NODE_ENV` is unset (see `app.ts`); `NODE_ENV=tjuagut,tjuagut-ctf` adds the CTF overlay, and `NODE_ENV=default` gives upstream Juice Shop, which the test suites use.
 - **Phase review**: at the end of every phase or batch, run the `phase-reviewer` agent (`.claude/agents/phase-reviewer.md`) on the diff, and fix or explain every finding before calling the phase done.
 
 ## Agent Operational Rules & Governance

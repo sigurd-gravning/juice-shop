@@ -356,6 +356,16 @@ describe('NavbarComponent', () => {
             expect(spy).toHaveBeenCalled()
         })
 
+        it('should hide the sidenav toggle while the sidenav is docked', () => {
+            fixture.componentRef.setInput('sidenavDocked', true)
+            fixture.detectChanges()
+            expect((fixture.nativeElement as HTMLElement).querySelector('button[aria-label="Open Sidenav"]')).toBeNull()
+
+            fixture.componentRef.setInput('sidenavDocked', false)
+            fixture.detectChanges()
+            expect((fixture.nativeElement as HTMLElement).querySelector('button[aria-label="Open Sidenav"]')).toBeTruthy()
+        })
+
         it('should render the basket button with the current itemTotal', () => {
             component.itemTotal = 7
             fixture.detectChanges()

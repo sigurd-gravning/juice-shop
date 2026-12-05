@@ -557,6 +557,9 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
     // translate challenge descriptions on-the-fly
     if (name === 'Challenge') {
       resource.list.fetch.after((req: Request, res: Response, context: { instance: string | any[], continue: any }) => {
+        if (Array.isArray(context.instance)) {
+          context.instance = context.instance.filter((challenge) => !utils.isChallengeHidden(challenge))
+        }
         for (let i = 0; i < context.instance.length; i++) {
           let description = context.instance[i].description
           if (description?.includes('<em>(This challenge is <strong>')) {

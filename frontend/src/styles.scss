@@ -839,6 +839,7 @@ div.mdc-card {
   --mat-sys-primary: #1f4e8c;
   --mat-sys-on-primary: #fff;
   --mat-sys-outline-variant: #dde3ea;
+  --theme-thumbnail-border: 1px solid #e3e9f0;
 
   // Typography: Inter for UI, monospace for code
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -975,4 +976,9 @@ div.mdc-card {
   .search-area {
     border-radius: 6px;
   }
+}
+
+// Hide upstream "Improved" promo badges in the side menu
+.tjuagut-theme .improved-tag {
+  display: none;
 }

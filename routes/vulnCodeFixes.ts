@@ -4,6 +4,8 @@ import { type NextFunction, type Request, type Response } from 'express'
 
 import * as accuracy from '../lib/accuracy'
 import * as challengeUtils from '../lib/challengeUtils'
+import * as utils from '../lib/utils'
+import { challenges } from '../data/datacache'
 import { customizeTerraformContent } from '../lib/terraformCustomization'
 import { type ChallengeKey } from '@juice-shop/models/challenge'
 
@@ -58,7 +60,7 @@ interface VerdictRequestBody {
 export const serveCodeFixes = () => (req: Request<FixesRequestParams, Record<string, unknown>, Record<string, unknown>>, res: Response, next: NextFunction) => {
   const key = req.params.key
   const fixData = readFixes(key)
-  if (fixData.fixes.length === 0) {
+  if (fixData.fixes.length === 0 || utils.isChallengeHidden(challenges[key as ChallengeKey])) {
     res.status(404).json({
       error: 'No fixes found for the snippet!'
     })
@@ -73,7 +75,7 @@ export const checkCorrectFix = () => async (req: Request<Record<string, unknown>
   const key = req.body.key
   const selectedFix = req.body.selectedFix
   const fixData = readFixes(key)
-  if (fixData.fixes.length === 0) {
+  if (fixData.fixes.length === 0 || utils.isChallengeHidden(challenges[key])) {
     res.status(404).json({
       error: 'No fixes found for the snippet!'
     })

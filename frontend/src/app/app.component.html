@@ -7,7 +7,7 @@
   <mat-sidenav #sidenav [mode]="isDocked ? 'side' : 'over'" [opened]="isDocked" class="intranet-sidenav">
     <sidenav (sidenavToggle)="onSidenavLinkClicked(sidenav)"></sidenav>
   </mat-sidenav>
-  <app-navbar (sidenavToggle)="sidenav.toggle()"></app-navbar>
+  <app-navbar [sidenavDocked]="isDocked" (sidenavToggle)="sidenav.toggle()"></app-navbar>
   <app-server-started-notification></app-server-started-notification>
   <app-ctf-system-wide-notification></app-ctf-system-wide-notification>
   <app-challenge-solved-notification></app-challenge-solved-notification>

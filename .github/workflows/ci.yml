@@ -254,6 +254,7 @@ jobs:
           wait-on-timeout: 90
           record: true
         env:
+          NODE_ENV: default # Cypress specs are written against the upstream default configuration
           SOLUTIONS_WEBHOOK: ${{ secrets.E2E_SOLUTIONS_WEBHOOK }}
           ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}

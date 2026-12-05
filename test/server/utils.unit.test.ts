@@ -178,6 +178,29 @@ void describe('utils', () => {
     })
   })
 
+  void describe('isChallengeHidden', () => {
+    void it('does not hide anything when no hidden tags are configured', () => {
+      assert.equal(utils.isChallengeHidden({ tags: 'Web3,Contraption' }, []), false)
+    })
+
+    void it('does not hide challenges without tags', () => {
+      assert.equal(utils.isChallengeHidden({ tags: null }, ['Web3']), false)
+      assert.equal(utils.isChallengeHidden(undefined, ['Web3']), false)
+    })
+
+    void it('hides challenges carrying a hidden tag', () => {
+      assert.equal(utils.isChallengeHidden({ tags: 'Contraption,Web3' }, ['Web3']), true)
+    })
+
+    void it('does not hide challenges whose tags only partially match a hidden tag', () => {
+      assert.equal(utils.isChallengeHidden({ tags: 'Web3Like,Tutorial' }, ['Web3']), false)
+    })
+
+    void it('reads an empty list from the default configuration', () => {
+      assert.equal(utils.isChallengeHidden({ tags: 'Web3' }), false)
+    })
+  })
+
   void describe('getChallengeEnablementStatus', () => {
     const defaultIsEnvironmentFunctions = {
       isDocker: () => false,

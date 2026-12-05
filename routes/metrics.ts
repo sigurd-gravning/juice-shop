@@ -170,7 +170,7 @@ export function observeMetrics () {
         const challengeStatuses = new Map()
         const challengeCount = new Map()
 
-        for (const { difficulty, category, solved } of Object.values<ChallengeModel>(challenges)) {
+        for (const { difficulty, category, solved } of Object.values<ChallengeModel>(challenges).filter((challenge) => !utils.isChallengeHidden(challenge))) {
           const key = `${difficulty}:${category}`
 
           // Increment by one if solved, when not solved increment by 0. This ensures that even unsolved challenges are set to , instead of not being set at all
