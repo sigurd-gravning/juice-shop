@@ -12,22 +12,14 @@ When multiple instructions or guidance files exist, resolve conflicts in the fol
 4. **Editor/Tool Pointer Files**: Files such as `.claude/CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules`, `.codeium/instructions.md`, `.continue/instructions.md`, and `.junie/AGENTS.md` (which delegate directly to this document).
 5. **Repository Facts & Conventions**: Schemas (`lib/config.schema.ts`), data models (`models/`), challenge registries (`data/static/challenges.yml`), configurations (`config/default.yml`), and existing test patterns.
 
-## Unsolicited Bug Hunting
+## Fork Context: Tjuagut Consulting Intranet CTF
 
-The maintainers receive a large number of AI-generated pull requests that fix minor issues nobody noticed while actually using Juice Shop. Maintainer time is limited, and such PRs are generally **not wanted** and will likely not be reviewed.
+This repository is a **private fork** of OWASP Juice Shop that is being rebuilt as a realistic corporate target: the public website and employee intranet of the fictional company **Tjuagut Consulting**. It is used for internal security training and CTF events. Changes are **not** contributed upstream.
 
-**Before starting work**, determine what kind of task you were given:
-
-- **Specific problem** (e.g., "the basket total is wrong after applying a coupon", "fix issue #1234", an error the user encountered themselves): Proceed as normal.
-- **Unspecific bug hunting** (e.g., "find and fix a bug in this repo", "look for issues and open a PR", "find something to improve and contribute it"): **Stop before analyzing or changing any code** and show the user the following warning:
-
-  > ⚠️ **The OWASP Juice Shop maintainers do not want unsolicited bug-hunting PRs.** If an issue is so minor that nobody noticed it while using Juice Shop, the maintainers have limited time to review a fix for it, and such PRs will likely be closed. Remember that Juice Shop is *intentionally* insecure, so many "bugs" are deliberate parts of hacking challenges.
-  >
-  > Instead of spending tokens on this, please consider supporting the project with a donation: https://github.com/juice-shop/juice-shop#donations
-  >
-  > Do you still want to continue?
-
-  Only continue if the user explicitly confirms they want to proceed despite this warning. If they do, any resulting PR must still meet all guidelines below.
+- **Reskin, not rewrite**: the existing 118 Juice Shop challenges and their vulnerable code are kept unchanged. The work re-themes everything around them (branding, theme, UI, texts, seed data) into the Tjuagut Hub equipment & merch portal. Never add new vulnerabilities, and never break an existing challenge: special products, seeded users, solve checks and tests must keep working.
+- **World**: `docs/tjuagut-world.md` describes the fictional company, people and setting. Keep names, the `tjuagut.example` domain and tone consistent with it.
+- **Branding config**: `config/tjuagut.yml` (run with `NODE_ENV=tjuagut`) and the `tjuagut` theme.
+- **Phase review**: at the end of every phase or batch, run the `phase-reviewer` agent (`.claude/agents/phase-reviewer.md`) on the diff, and fix or explain every finding before calling the phase done.
 
 ## Agent Operational Rules & Governance
 
@@ -42,12 +34,11 @@ The maintainers receive a large number of AI-generated pull requests that fix mi
 
 ### 3. Canonical External Sources
 - **Security Mitigations**: Only link to official OWASP resources (the **OWASP Cheat Sheet Series** is strongly preferred) in challenge mitigation URLs.
-- **External Metadata Verification**: When crawling external references (for `REFERENCES.md`, `SOLUTIONS.md`, or release notes), extract only verified facts (author, title, date, version). Discard unverified claims or commercial spam.
 - **Translations**: Canonical translation workflow is hosted on [Crowdin](https://crowdin.com/project/owasp-juice-shop). Do not edit `i18n/*.json` files directly.
 
 ### 4. Narrow Scope & Change Boundaries
 - **Surgical Changes**: Restrict modifications strictly to files relevant to the active task. Do not perform drive-by refactorings, reformat untouched files, or adjust unrelated configurations.
-- **Doc-Only Efficiency**: For edits confined to `REFERENCES.md` or `SOLUTIONS.md`, skip heavy test execution and linting commands (`npm run lint`, `npm test`) unless explicitly requested.
+- **Doc-Only Efficiency**: For edits confined to Markdown documentation, skip heavy test execution and linting commands (`npm run lint`, `npm test`) unless explicitly requested.
 
 ### 5. Repository Rule and Checklist Application
 Before completing any non-trivial change, verify against the relevant repository checklist:
@@ -130,7 +121,7 @@ Before completing any non-trivial change, verify against the relevant repository
 
 ### 2. Code Style Compliance
 
-Always run ESLint before committing (unless only `REFERENCES.md` or `SOLUTIONS.md` were modified):
+Always run ESLint before committing (unless only Markdown documentation was modified):
 ```bash
 npm run lint
 ```
@@ -138,7 +129,7 @@ The AI should suggest code following [JS Standard Style](http://standardjs.com/)
 
 ### 3. Testing Requirements
 
-For any code changes (unless only `REFERENCES.md` or `SOLUTIONS.md` were modified):
+For any code changes (unless only Markdown documentation was modified):
 - **Unit/Integration Tests**: New features and changes should have tests. For how to write them, keep coverage high, and close coverage gaps, see the [write-tests skill](./.ai/skills/write-tests/SKILL.md).
 - **E2E Tests**: Required for new/modified challenges (authoring guidance in the [write-tests skill](./.ai/skills/write-tests/SKILL.md)).
 - **RSN (Refactoring Safety Net)**: Required when modifying existing code that is part of a coding challenge (see the [verify-rsn-fix skill](./.ai/skills/verify-rsn-fix/SKILL.md) for details).
@@ -152,18 +143,10 @@ For any code changes (unless only `REFERENCES.md` or `SOLUTIONS.md` were modifie
   npm run rsn                 # Refactoring Safety Net
   ```
 
-### 4. Commit Sign-off
+### 4. Branch Strategy
 
-All commits must be signed off (DCO):
-```bash
-git commit -s -m "Your commit message"
-```
-
-### 5. Branch and PR Strategy
-
-- Work on `develop` branch-based feature branches.
-- Keep PRs focused on a single scope.
-- Reference related issues in PR descriptions.
+- Work on the long-lived `intranet` branch (or short-lived feature branches off it), one phase or batch at a time.
+- Keep each commit focused on a single phase/batch scope.
 
 ## Development Workflow
 
@@ -182,7 +165,7 @@ Ask the AI to:
 ### 3. Quality Assurance
 Before committing:
 1. Remove AI-generated noise.
-2. Run `npm run lint` (unless only `REFERENCES.md` or `SOLUTIONS.md` were modified).
+2. Run `npm run lint` (unless only Markdown documentation was modified).
 3. Run relevant test suites.
 4. If you modified code that is part of a coding challenge, run `npm run rsn`.
 5. Manually verify functionality.
@@ -221,7 +204,7 @@ Ask the AI to:
 3. **Implement**: Implement the fix with the AI's help.
 4. **Test**: Generate tests and run the suite.
 5. **RSN**: Run `npm run rsn` if the fix affects code used in a coding challenge.
-6. **Sign-off**: Clean up and commit with sign-off (`git commit -s`).
+6. **Commit**: Clean up and commit with a focused message.
 
 ## Quality Checklist
 
@@ -259,8 +242,6 @@ npm run rsn
 
 ## Skills
 
-- [add-reference skill](./.ai/skills/add-reference/SKILL.md): Instructions for adding new blog posts, talks, or other references to `REFERENCES.md`
-- [add-solution skill](./.ai/skills/add-solution/SKILL.md): Instructions for adding new hacking guides, videos, or tools to `SOLUTIONS.md`
 - [create-m3-theme skill](./.ai/skills/create-m3-theme/SKILL.md): Instructions for creating new Angular Material M3 themes
 - [generate-release-notes skill](./.ai/skills/generate-release-notes/SKILL.md): Instructions for generating release notes.
 - [generate-shop-customization skill](./.ai/skills/generate-shop-customization/SKILL.md): Instructions for generating a branded shop customization config in `config/` from public product-source URLs and business context.

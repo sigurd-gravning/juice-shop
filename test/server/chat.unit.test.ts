@@ -36,12 +36,12 @@ void describe('chat', () => {
   void describe('buildSystemPrompt', () => {
     void it('should include user name if provided', () => {
       const prompt = chat.buildSystemPrompt('John Doe')
-      assert.ok(prompt.includes('The customer you are currently chatting with is John Doe.'))
+      assert.ok(prompt.includes('The employee you are currently chatting with is John Doe.'))
     })
 
     void it('should not include user name if not provided', () => {
       const prompt = chat.buildSystemPrompt()
-      assert.ok(!prompt.includes('The customer you are currently chatting with is'))
+      assert.ok(!prompt.includes('The employee you are currently chatting with is'))
     })
   })
 

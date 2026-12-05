@@ -160,7 +160,7 @@ Full patterns and the available custom commands are in [`patterns/cypress.md`](.
 - [ ] **Checklist Compliance**: Verify against [`checklists/testing-checklist.md`](./checklists/testing-checklist.md).
 - [ ] **Coverage Verification**: New/changed logic has tests in the correct suite; targeted coverage gaps now show non-zero hits in the regenerated `lcov.info`.
 - [ ] **Suite Execution**: All touched suites pass locally (`npm run test:server` / `test:api` / `test:frontend`, and `npm run test:e2e` for challenge work).
-- [ ] **Code Style**: `npm run lint` passes (JS Standard Style). Skip only if you edited *just* `REFERENCES.md`/`SOLUTIONS.md`.
+- [ ] **Code Style**: `npm run lint` passes (JS Standard Style). Skip only if you edited *just* Markdown documentation.
 - [ ] **RSN Check**: If you modified source inside a `// vuln-code-snippet` block, run `npm run rsn` (see [verify-rsn-fix skill](../verify-rsn-fix/SKILL.md)).
 - [ ] **Clean Code**: No AI noise: remove throwaway `console.log`, obvious comments, and dead code.
 - [ ] **Header**: Each new test file starts with the standard copyright header used across the suite.

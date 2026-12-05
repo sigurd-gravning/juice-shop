@@ -27,5 +27,5 @@ Use this checklist when adding tests, adding functionality, or closing coverage 
 
 ## 5. Run & verify
 - [ ] All touched suites pass locally (`npm run test:server` / `test:api` / `test:frontend`; `npm start & npm run test:e2e` for challenge work).
-- [ ] `npm run lint` passes (skip only if you edited *just* `REFERENCES.md`/`SOLUTIONS.md`).
+- [ ] `npm run lint` passes (skip only if you edited *just* Markdown documentation).
 - [ ] `npm run rsn` run if source inside a `// vuln-code-snippet` block changed.

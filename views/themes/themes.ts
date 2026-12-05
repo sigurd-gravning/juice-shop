@@ -4,6 +4,13 @@
  */
 
 export const themes = {
+  tjuagut: {
+    bgColor: '#F4F6F9',
+    textColor: '#1B2430',
+    navColor: '#14233C',
+    primLight: '#1F4E8C',
+    primDark: '#0F2340'
+  },
   'bluegrey-lightgreen': {
     bgColor: '#303030',
     textColor: '#FFFFFF',

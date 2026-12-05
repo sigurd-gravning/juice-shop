@@ -48,7 +48,6 @@ For a detailed introduction, full list of features and architecture overview ple
     - [Troubleshooting](#troubleshooting)
     - [Official companion guide](#official-companion-guide)
 - [Contributing](#contributing)
-- [References](#references)
 - [Merchandise](#merchandise)
 - [Donations](#donations)
 - [Contributors](#contributors)
@@ -196,13 +195,6 @@ We are always happy to get new contributors on board! Please check
 [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to
 [contribute to our codebase](CONTRIBUTING.md#code-contributions) or the
 [translation into different languages](CONTRIBUTING.md#i18n-contributions)!
-
-## References
-
-Did you write a blog post, magazine article or do a podcast about or mentioning OWASP Juice Shop? Or maybe you held or
-joined a conference talk or meetup session, a hacking workshop or public training where this project was mentioned?
-
-Add it to our ever-growing list of [REFERENCES.md](REFERENCES.md) by forking and opening a Pull Request!
 
 ## Merchandise
 

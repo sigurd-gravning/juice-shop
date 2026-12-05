@@ -142,6 +142,21 @@ $neon-fire-theme: mat.define-theme($neon-fire-config);
   background-color: var(--mat-sys-surface);
 }
 
+$tjuagut-config: (
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$cyan-palette,
+  )
+);
+$tjuagut-theme: mat.define-theme($tjuagut-config);
+
+.tjuagut-theme {
+  @include mat.theme($tjuagut-config);
+  color: var(--mat-sys-on-surface);
+  background-color: var(--mat-sys-surface);
+}
+
 html {
   font-family: var(--mat-sys-body-medium-font, Roboto, 'Helvetica Neue', sans-serif);
 }

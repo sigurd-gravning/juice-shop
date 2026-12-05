@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#e3e9f0"/></linearGradient></defs>
+  <rect width="400" height="360" fill="url(#bg)"/>
+  <ellipse cx="200" cy="300" rx="130" ry="14" fill="#14233c" opacity=".08"/>
+  <rect x="110" y="120" width="110" height="110" rx="18" fill="#0e9f8e" transform="rotate(-10 165 175)"/>
+      <circle cx="240" cy="160" r="52" fill="#14233c"/><text x="240" y="178" font-family="Inter,Arial,sans-serif" font-size="48" font-weight="700" fill="#ffffff" text-anchor="middle">T</text>
+      <rect x="170" y="210" width="120" height="56" rx="28" fill="#1f4e8c"/><text x="230" y="246" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">HUB</text>
+</svg>

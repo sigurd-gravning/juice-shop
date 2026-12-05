@@ -820,3 +820,82 @@ div.mdc-card {
 .mat-mdc-tooltip-surface {
   max-height: none !important;
 }
+
+.tjuagut-theme {
+  @include custom-components-theme($tjuagut-theme);
+  @include css-vars($tjuagut-theme);
+  @include theme-overrides(#14233c, #f4f6f9, #fff, #1b2430);
+
+  // --- Tjuagut Consulting corporate overrides ---
+
+  // Teal accent for links, highlights and tertiary elements
+  --theme-accent: #0e9f8e;
+  --theme-accent-lighter: #{color.adjust(#0e9f8e, $lightness: 6%)};
+  --theme-accent-light: #{color.adjust(#0e9f8e, $lightness: 10%)};
+  --theme-accent-darker: #{color.adjust(#0e9f8e, $lightness: -6%)};
+  --theme-accent-dark: #{color.adjust(#0e9f8e, $lightness: -10%)};
+  --mat-sys-tertiary: #0e9f8e;
+  --mat-sys-on-tertiary: #fff;
+  --mat-sys-primary: #1f4e8c;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-outline-variant: #dde3ea;
+
+  // Typography: Inter for UI, monospace for code
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mat-sys-display-large-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-display-medium-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-display-small-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-headline-large-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-headline-medium-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-headline-small-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-title-large-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-title-medium-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-title-small-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-label-large-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-label-medium-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-label-small-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-body-large-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-body-medium-font: 'Inter', system-ui, sans-serif;
+  --mat-sys-body-small-font: 'Inter', system-ui, sans-serif;
+
+  // Flat, enterprise-style top bar
+  .mat-mdc-toolbar,
+  mat-toolbar {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 8px rgba(20, 35, 60, 0.18);
+  }
+
+  // Cards: white, subtle border, soft shadow, slightly rounded
+  .mat-mdc-card,
+  .mat-expansion-panel {
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(20, 35, 60, 0.06);
+  }
+
+  // Primary actions in corporate blue, secondary accent in teal
+  .mat-mdc-raised-button.mat-primary,
+  .mat-mdc-unelevated-button.mat-primary {
+    --mdc-filled-button-container-color: #1f4e8c;
+    background-color: var(--mdc-filled-button-container-color);
+    color: #fff;
+  }
+
+  .mat-mdc-form-field {
+    --mat-form-field-focus-outline-color: #1f4e8c;
+  }
+
+  .mat-mdc-chip-selected,
+  .mat-mdc-chip-highlighted {
+    --mdc-chip-elevated-container-color: #0e9f8e;
+  }
+
+  .mat-mdc-slide-toggle {
+    --mat-slide-toggle-selected-handle-color: #0e9f8e;
+    --mat-slide-toggle-selected-track-color: rgba(14, 159, 142, 0.45);
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
