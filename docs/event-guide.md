@@ -1,8 +1,8 @@
 # Tjuagut Hub event guide
 
 A facilitator guide for running Tjuagut Hub trainings and CTF events now that participants have AI assistants and
-agents. It covers event tracks, an AI policy, evidence requirements, scoring, challenge selection, themed missions and
-setup.
+agents. It covers event tracks, an AI policy, evidence requirements and telemetry, scoring, challenge selection, a
+calibration dry run, themed missions, game formats that work with AI and setup.
 
 This guide contains no challenge solutions. Keep solutions and answer keys out of this repository, because
 participants may be able to read it.
@@ -26,6 +26,14 @@ Caveats: the agent and hybrid groups were tiny (2 and 3 teams), stronger teams t
 were labelled by an AI judge (80% agreement with humans, checked on only 15 dialogues), and learning outcomes were
 not measured. Most of its challenges were binary exploitation, reverse engineering and crypto rather than web. Treat
 it as well-argued guidance, not proof.
+
+Two later studies are worth reading; this guide only draws on their published abstracts, so read the full papers
+before relying on them. Tang et al. studied AI use in a live CTF
+([USENIX Security 2026](https://www.usenix.org/conference/usenixsecurity26/presentation/tang-tingxuan)) and report
+that AI literacy and security knowledge are complementary. In a second study they logged how teams used an
+instrumented AI assistant during a CTF ([arXiv:2602.20446](https://arxiv.org/abs/2602.20446)) to compare effective and
+ineffective collaboration. Our reading: both fit the idea of scoring how people work with AI, not only what they
+solve, and the second shows the value of logs recorded during the event.
 
 **What this means for Tjuagut Hub.** It is built on OWASP Juice Shop, one of the most documented vulnerable
 applications there is. AI models know its solutions, and its API reveals it whatever the branding. The reskin gives
@@ -114,6 +122,9 @@ Copy this to participants and adjust per event:
 >   built on. Your AI may know the answers anyway; the evidence you submit should show you working it out.
 > - Only attack your own team's instance. Do not attack the event infrastructure, CTFd or other teams.
 > - Do not share flags between teams.
+> - We record [list what you collect: the scoreboard timeline, your instance's access log, the event AI gateway's
+>   log]. Facilitators use it to review evidence and run the debrief, and delete it after [date]. [If you run the
+>   forensics swap: a redacted copy of your access log goes to one other team, with your consent.]
 > - A solve is not accepted if your evidence jumps to the answer without showing how you got there.
 
 ## Evidence requirements
@@ -134,6 +145,29 @@ For each evidence challenge, the team submits:
 
 Collect submissions in one place per team, such as a shared folder or a private git repository per team. Ask for
 one file per evidence challenge, so reviewing stays quick.
+
+### Telemetry
+
+Evidence written after the fact can be tidied up. Telemetry recorded during the event shows what actually happened,
+and it lets you check the evidence against it. Use what fits the event:
+
+- **AI transcripts, exported as-is.** Ask for the raw export from the chat tool, or the agent's full run log, with
+  timestamps. A pasted summary is not a transcript.
+- **The scoreboard timeline.** CTFd records when each flag was submitted. A run of hard solves minutes apart, with no
+  matching activity in the transcript, is a question to ask in the debrief, not a penalty.
+- **The server's access log.** Each container writes an HTTP access log to `logs/access.log.<date>` in the app folder
+  (`/juice-shop/logs` in the Docker image). Copy it with `docker cp <container>:/juice-shop/logs .` before removing
+  the container. The app deletes logs older than two days, so copy them daily during longer events. The log records
+  method, URL, status, time and user agent, but no request bodies, so it shows which endpoints a team hit and when,
+  not the payloads. Behind a reverse proxy, the logged IP address is the proxy's. Do not treat it as a hidden audit
+  trail: assume players may be able to read it.
+- **An optional shared AI gateway.** If the event provides its own LLM endpoint for participants, its request log is
+  a complete record of AI use. Tell participants up front that it is logged.
+
+Use telemetry to learn and to resolve doubts, not to catch people out. Say in the AI policy what is recorded, who
+reads it, where it is stored and when it is deleted. AI transcripts can contain personal data and pasted secrets, so
+ask for consent, follow your organisation's privacy rules (GDPR in Norway and the EU), limit access to
+the facilitators and delete the data on the announced date.
 
 ## Scoring
 
@@ -195,6 +229,28 @@ reasoning is visible:
 
 Change the set between events, so evidence from earlier events is not reusable.
 
+### Calibration dry run (weak-prompt test)
+
+Assume a modern AI model knows most Tjuagut Hub solutions, because OWASP Juice Shop write-ups are part of its
+training data. Before each event, measure how much that matters for the challenges you picked:
+
+1. Start a fresh instance with the configuration the event will use.
+2. Give a current AI model or agent a deliberately weak prompt per challenge: the challenge name, its description and
+   the URL, and nothing else. Allow a fixed budget, for example 10 minutes or 15 turns. Give it the same tools and
+   internet access players will have, because a model that can search for write-ups changes the result. Reset the
+   instance between challenges, because users, carts and solved challenges carry over.
+3. Record the result for each challenge: solved without help, solved after nudges, or not solved. One run is noisy;
+   do two or three per challenge if you can, and treat the result as indicative.
+4. Use the result to place challenges:
+   - **Solved in one or two turns:** a warm-up, or part of the reference score an agent gets on its own, which Track 3
+     teams should beat. Not an evidence challenge, because the evidence will show little reasoning. (Easy solves are
+     fine in Track 1, where the goal is learning the workflow, not proving it.)
+   - **Solved after nudges:** good evidence challenges for Track 2, because the human has to steer.
+   - **Not solved:** good stretch goals, and good debrief material about where AI falls short.
+
+Repeat the dry run when a new model generation arrives, because the results go out of date fast. Keep the results out
+of this repository, together with the other answer material.
+
 ## Storylines and themed missions
 
 Challenge descriptions are written from the players' point of view as hired security consultants. Where it fits,
@@ -219,6 +275,77 @@ The lists leave out Danger Zone challenges, so every mission works with the defa
 score board (tag _Danger Zone_) when you run isolated containers with the CTF overlay. For the Guided track
 (Track 1), **People data**, **Helpdesk** and the 1–3★ part of **IT admin console** fit best, because they contain
 several of the tutorial challenges. **Hugo** works well as a demo or debrief topic.
+
+## Game formats that work with AI
+
+Ideas to try, not yet tested at a Tjuagut event. An AI can produce a flag, but it cannot sit in a meeting, judge what a
+finding means for Tjuagut or defend a fix under questioning. These formats move part of the score to what happens
+after the flag. None of them needs new vulnerabilities or changes to the challenge code.
+
+### Verification built into the game
+
+**1. Client readout.** The team presents its findings to the persona who raised the concern, played by a facilitator.
+"Henrik" asks: "So anyone can get free equipment? How would I notice? What does it cost us?" The flag shows the solve;
+the score comes from explaining the impact for Tjuagut in the persona's terms and answering follow-up questions live.
+It can replace the 5-minute debrief presentation in the scoring. Some competitions reportedly already ask teams to
+explain a high-value solve on a live call before the flag counts
+([a practitioner report](https://dev.to/onsen/frontier-ai-has-broken-the-open-ctf-format-5892), not a study).
+
+**2. Patch bounty.** After a flag, the team fixes the vulnerability in its own copy of the code. The facilitator
+repeats the attack against the patched instance: the team scores if the attack now fails and the app still works.
+Best for the 32 challenges that have a coding challenge, where the vulnerable code is already marked. The AI can
+suggest a fix, but the team must understand the bug to know if the fix holds. Never merge team patches into this
+repository.
+
+It needs more than the prebuilt Docker image: each team gets a source checkout (or its own fork) and builds its own
+image or runs from sources. Restarting the app re-seeds the database and resets the solved challenges, so re-test
+with a fixed procedure per challenge (the attack request that must now fail, plus a short smoke test that the feature
+still works) rather than by looking at the score board. Danger Zone challenges stay off unless the safety mode is
+disabled.
+
+**3. Hypothesis first.** Before attacking a challenge, the team submits a short hypothesis: what they think is wrong
+and how they will confirm it. Use a timestamp the team cannot change, such as a git commit pushed to the team's
+evidence repository or a message in a facilitator-owned channel; a file in a shared folder is easy to backdate. The
+facilitator compares it with the flag's solve time in CTFd. Count a correct prediction under _Process quality_ in the
+scoring table, for example one extra point on the rubric's Hypothesis criterion.
+
+**4. Write the hint.** After a solve, the team writes a hint that would get a junior colleague unstuck without giving
+the answer away. Other teams rate the hints. Writing a good hint requires understanding, and the best hints can be
+reused for Track 1. Keep them out of this repository, together with other answer material.
+
+### AI use as the interesting part
+
+**5. Beat the bot.** Put the agent from the calibration dry run on the scoreboard as a rival team, for example "Hugo's
+evil twin", with its own CTFd account. Challenges the bot did not solve in any of its two or three runs are worth a
+bonus; a single failed run is too noisy. "AI solves everything" becomes a visible baseline to beat.
+
+**6. Rounds with AI limits.** Short rounds with different rules, such as:
+
+- at most 5 prompts per challenge;
+- the AI only sees what you paste, with no tools or browser;
+- the AI may plan but not write code.
+
+The differences between rounds show how much of the result comes from the human. An event AI gateway (see
+[Telemetry](#telemetry)) can enforce and log the limits.
+
+**7. Forensics swap (blue round).** After the attack phase, each team gets another team's access log and reconstructs
+what happened, as Amir Haddad (DevOps) would after an incident. The log has no request bodies, but URLs, timing and
+status codes still reveal a lot. The AI helps sort the log; the team judges what it means.
+
+This shares one team's data with another, which goes beyond the telemetry rule of facilitator-only access. Only run it
+with explicit consent, announced in the AI policy before the event. Hand out a redacted copy only: the facilitator
+removes IP addresses and team names, and checks URLs for email addresses and other personal data, for example in
+search or login requests.
+
+**8. Peer review of evidence.** Teams score another team's evidence log with the [process
+rubric](#process-rubric-per-evidence-challenge-02-points-each). Seeing how others worked with AI is often where people
+learn the most. Facilitators check the peer scores before they count.
+
+### Where to start
+
+For a first event, combine **Client readout**, **Hypothesis first** and **Beat the bot**: they are hard to fake and
+cheap to set up, and Beat the bot reuses the calibration dry run. Add **Forensics swap** for longer events. Patch bounty and AI
+limits need more preparation, and suit experienced groups.
 
 ## Coaching AI-assisted work
 
@@ -255,7 +382,10 @@ before acting.
 - [ ] The LLM endpoint for Hugo: `application.chatBot.llmApiUrl` and `application.chatBot.model` in the
       configuration, and `LLM_API_KEY` if the endpoint needs one. The default expects Ollama at
       `http://localhost:11434/v1`. Check the startup log for warnings.
+- [ ] The calibration dry run done with a current model, and the challenge set adjusted to it.
 - [ ] The evidence challenges chosen and announced, and a submission place per team.
+- [ ] Telemetry decided: which transcripts, logs and timelines you collect, and how you copy the access logs out of
+      the containers before removing them.
 - [ ] The AI policy shared, and an event channel for announcements and technical help.
 - [ ] A timeline: a start briefing, a mid-point check-in, a submission deadline and the debrief.
 
@@ -276,3 +406,4 @@ The paper's authors plan pre- and post-assessments to measure learning directly.
 - Note which challenges were solved in one AI turn without understanding, and drop them from the evidence set or
   make them warm-ups.
 - Keep anonymised evidence logs (with consent) to calibrate the rubric between facilitators.
+- Compare the calibration dry run with what teams actually did, and adjust the placement rules above.
