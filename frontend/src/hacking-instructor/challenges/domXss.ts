@@ -12,6 +12,7 @@ import { type ChallengeInstruction } from '../'
 
 export const DomXssInstruction: ChallengeInstruction = {
   name: 'DOM XSS',
+  key: 'localXssChallenge',
   hints: [
     {
       text:

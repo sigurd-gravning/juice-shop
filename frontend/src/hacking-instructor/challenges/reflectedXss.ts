@@ -13,6 +13,7 @@ import { type ChallengeInstruction } from '../'
 
 export const ReflectedXssInstruction: ChallengeInstruction = {
   name: 'Reflected XSS',
+  key: 'reflectedXssChallenge',
   hints: [
     {
       text:

@@ -1,0 +1,14 @@
+# CTF event overlay for Tjuagut Hub. Load it on top of the tjuagut configuration:
+#   NODE_ENV=tjuagut,tjuagut-ctf
+# Only event settings live here; branding, products and memories come from tjuagut.yml.
+# Always set a secret CTF_KEY environment variable for an event: the ctf.key file in the
+# repository is public, so flags derived from it can be computed by anyone.
+application:
+  localBackupEnabled: false
+challenges:
+  showHints: false
+  safetyMode: disabled
+hackingInstructor:
+  isEnabled: false
+ctf:
+  showFlagsInNotifications: true

@@ -10,6 +10,7 @@ import { type ChallengeInstruction } from '../'
 
 export const ScoreBoardInstruction: ChallengeInstruction = {
   name: 'Score Board',
+  key: 'scoreBoardChallenge',
   hints: [
     {
       text:

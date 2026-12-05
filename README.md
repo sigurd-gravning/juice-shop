@@ -85,10 +85,16 @@ notification.
 | `tjuagut,tjuagut-ctf` | Tjuagut Hub for a CTF event (see above)                                                   |
 | `default`             | Upstream OWASP Juice Shop. Tests and Cypress specs are written against this configuration |
 
-The upstream presets in [config/](config) still work as well. Tjuagut Hub adds one option:
+The upstream presets in [config/](config) still work as well. Tjuagut Hub adds two options:
 
 - `challenges.hiddenTags`: challenges with any of these tags are hidden from the score board, cannot be solved and have
   no coding challenge. The Tjuagut configuration hides `Web3` (113 of 118 challenges remain).
+- `challenges.displayNames`: in-world names for challenges, by challenge key (e.g. `localXssChallenge`). The new name
+  shows on the score board, in notifications and in quoted references in other challenges' descriptions and hints.
+  Flags are HMACs of the displayed name, so a rename changes the flag; juice-shop-ctf-cli reads the names from the
+  running instance, so the scoreboard stays in step. Tutorials find challenges by key, and the test suites run with
+  the `default` configuration, so neither is affected. Unknown keys and names that are not unique are ignored with a
+  warning at startup. The Score Board challenge cannot be renamed.
 
 ## Development
 

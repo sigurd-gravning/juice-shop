@@ -1301,7 +1301,7 @@
   difficulty: 5
   hints:
     - 'It is not as easy as sending a large amount of data directly to the deprecated B2B interface.'
-    - 'The leverage point for this is obviously the same as for the XXE Data Access challenge.'
+    - 'The leverage point for this is obviously the same as for the "XXE Data Access" challenge.'
     - 'You can only solve this challenge by keeping the server busy for >2sec with your attack.'
     - 'The effectiveness of attack payloads for this challenge might depend on the operating system Tjuagut Hub is running on.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html'
@@ -1317,7 +1317,7 @@
   description: 'Drop some explosive data into a vulnerable file-handling endpoint.'
   difficulty: 5
   hints:
-    - 'This one is actually similar to the XXE DoS challenge in every way except the data format being (ab)used.'
+    - 'This one is actually similar to the "XXE DoS" challenge in every way except the data format being (ab)used.'
     - 'You can only solve this challenge by keeping the server busy for >2sec with your attack.'
     - 'The effectiveness of attack payloads for this challenge might depend on the operating system Tjuagut Hub is running on.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html'
@@ -1418,7 +1418,7 @@
   tags:
     - Shenanigans
     - Tutorial
-  description: 'Use the bonus payload <code>&lt;iframe width=&quot;100%&quot; height=&quot;166&quot; scrolling=&quot;no&quot; frameborder=&quot;no&quot; allow=&quot;autoplay&quot; src=&quot;https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/771984076&amp;color=%23ff5500&amp;auto_play=true&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&quot;&gt;&lt;/iframe&gt;</code> in the <i>DOM XSS</i> challenge.'
+  description: 'Use the bonus payload <code>&lt;iframe width=&quot;100%&quot; height=&quot;166&quot; scrolling=&quot;no&quot; frameborder=&quot;no&quot; allow=&quot;autoplay&quot; src=&quot;https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/771984076&amp;color=%23ff5500&amp;auto_play=true&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&quot;&gt;&lt;/iframe&gt;</code> in the "DOM XSS" challenge.'
   difficulty: 1
   hints:
     - 'First, solve the "DOM XSS" challenge.'

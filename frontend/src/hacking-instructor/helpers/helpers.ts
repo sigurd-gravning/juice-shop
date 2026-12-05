@@ -14,12 +14,12 @@ const playbackDelays = {
   slower: 1.5
 }
 
-export async function isChallengeSolved (challengeName: string): Promise<boolean> {
+export async function isChallengeSolved (challengeKeyOrName: string): Promise<boolean> {
   try {
     const res = await fetch('/api/Challenges/')
     const json = await res.json()
-    const challenges: { name: string, solved: boolean }[] = json.data || []
-    return challenges.some(c => c.name === challengeName && c.solved)
+    const challenges: { key?: string, name: string, solved: boolean }[] = json.data || []
+    return challenges.some(c => (c.key === challengeKeyOrName || c.name === challengeKeyOrName) && c.solved)
   } catch {
     return false
   }

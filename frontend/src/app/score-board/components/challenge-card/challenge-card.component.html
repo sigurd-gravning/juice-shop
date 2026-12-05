@@ -68,9 +68,9 @@
     </button>
     }
     <!-- hacking instructor-->
-    @if (applicationConfiguration().hackingInstructor.isEnabled && hasInstructions(challenge().name)) {
+    @if (applicationConfiguration().hackingInstructor.isEnabled && hasInstructions(challenge().key)) {
     <button class="badge not-completable" [ngClass]="{ 'highlight-button': highlightTutorial() }" [matTooltip]="'INFO_HACKING_INSTRUCTOR' | translate"
-      (click)="startHackingInstructorFor(challenge().name)">
+      (click)="startHackingInstructorFor(challenge().key)">
       <mat-icon>school_outline</mat-icon>
     </button>
     }

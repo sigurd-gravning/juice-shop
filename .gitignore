@@ -54,6 +54,8 @@ config/*.yml
 !config/ctf.yml
 !config/fbctf.yml
 !config/default.yml
+!config/tjuagut.yml
+!config/tjuagut-ctf.yml
 !config/juicebox.yml
 !config/quiet.yml
 !config/test.yml

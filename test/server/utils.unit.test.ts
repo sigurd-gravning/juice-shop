@@ -178,6 +178,72 @@ void describe('utils', () => {
     })
   })
 
+  void describe('resolveChallengeDisplayNames', () => {
+    const challenges = [
+      { key: 'aChallenge', name: 'A' },
+      { key: 'bChallenge', name: 'B' },
+      { key: 'cChallenge', name: 'C' }
+    ]
+
+    void it('keeps all names without overrides', () => {
+      assert.deepEqual(utils.resolveChallengeDisplayNames(challenges), { names: { aChallenge: 'A', bChallenge: 'B', cChallenge: 'C' }, problems: [] })
+    })
+
+    void it('renames challenges by key and trims the new name', () => {
+      const { names, problems } = utils.resolveChallengeDisplayNames(challenges, { aChallenge: '  Alpha ', cChallenge: 'Gamma' })
+      assert.deepEqual(names, { aChallenge: 'Alpha', bChallenge: 'B', cChallenge: 'Gamma' })
+      assert.deepEqual(problems, [])
+    })
+
+    void it('allows swapping names between challenges', () => {
+      const { names, problems } = utils.resolveChallengeDisplayNames(challenges, { aChallenge: 'B', bChallenge: 'A' })
+      assert.deepEqual(names, { aChallenge: 'B', bChallenge: 'A', cChallenge: 'C' })
+      assert.deepEqual(problems, [])
+    })
+
+    void it('ignores unknown keys and empty names', () => {
+      const { names, problems } = utils.resolveChallengeDisplayNames(challenges, { zChallenge: 'Zeta', bChallenge: ' ' })
+      assert.deepEqual(names, { aChallenge: 'A', bChallenge: 'B', cChallenge: 'C' })
+      assert.equal(problems.length, 2)
+    })
+
+    void it('does not rename the Score Board challenge', () => {
+      const { names, problems } = utils.resolveChallengeDisplayNames([...challenges, { key: 'scoreBoardChallenge', name: 'Score Board' }], { scoreBoardChallenge: 'Leaderboard' })
+      assert.equal(names.scoreBoardChallenge, 'Score Board')
+      assert.equal(problems.length, 1)
+    })
+
+    void it('ignores a new name that clashes with an unchanged name', () => {
+      const { names, problems } = utils.resolveChallengeDisplayNames(challenges, { aChallenge: 'B' })
+      assert.deepEqual(names, { aChallenge: 'A', bChallenge: 'B', cChallenge: 'C' })
+      assert.equal(problems.length, 1)
+    })
+
+    void it('ignores all overrides in a clash and any clash caused by reverting them', () => {
+      const { names } = utils.resolveChallengeDisplayNames(challenges, { aChallenge: 'Same', bChallenge: 'Same', cChallenge: 'A' })
+      assert.deepEqual(names, { aChallenge: 'A', bChallenge: 'B', cChallenge: 'C' })
+    })
+  })
+
+  void describe('replaceQuotedChallengeNames', () => {
+    void it('replaces quoted challenge names only', () => {
+      assert.equal(utils.replaceQuotedChallengeNames('Solve "DOM XSS" first. DOM XSS is easy.', [['DOM XSS', 'Helpdesk 1']]),
+        'Solve "Helpdesk 1" first. DOM XSS is easy.')
+    })
+
+    void it('does not replace a new name again when it equals another old name', () => {
+      assert.equal(utils.replaceQuotedChallengeNames('"A" and "B"', [['A', 'B'], ['B', 'C']]), '"B" and "C"')
+    })
+
+    void it('handles names with regular expression characters', () => {
+      assert.equal(utils.replaceQuotedChallengeNames('See "Login (Admin)?"', [['Login (Admin)?', 'X']]), 'See "X"')
+    })
+
+    void it('returns the text unchanged without renames', () => {
+      assert.equal(utils.replaceQuotedChallengeNames('"A"', []), '"A"')
+    })
+  })
+
   void describe('isChallengeHidden', () => {
     void it('does not hide anything when no hidden tags are configured', () => {
       assert.equal(utils.isChallengeHidden({ tags: 'Web3,Contraption' }, []), false)

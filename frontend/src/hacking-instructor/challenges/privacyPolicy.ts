@@ -10,6 +10,7 @@ import { type ChallengeInstruction } from '../'
 
 export const PrivacyPolicyInstruction: ChallengeInstruction = {
   name: 'Privacy Policy',
+  key: 'privacyPolicyChallenge',
   hints: [
     {
       text:

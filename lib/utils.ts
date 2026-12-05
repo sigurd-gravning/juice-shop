@@ -228,6 +228,65 @@ export function isChallengeHidden (challenge: { tags?: string | null } | null | 
   return challenge.tags.split(',').some((tag) => hiddenTags.includes(tag))
 }
 
+// Challenges the frontend looks up by their name (navbar and sidenav check if the Score Board is solved)
+const nonRenamableChallengeKeys = ['scoreBoardChallenge']
+
+// Resolves the configured challenges.displayNames (challenge key -> new name) against the static challenge list.
+// Invalid entries (unknown key, empty name, or a name that would no longer be unique) are skipped and reported,
+// because challenge names must stay unique: flags are derived from them.
+export function resolveChallengeDisplayNames (challenges: Array<{ key: string, name: string }>,
+  overrides: Record<string, string> = {}): { names: Record<string, string>, problems: string[] } {
+  const originalNames: Record<string, string> = {}
+  for (const { key, name } of challenges) {
+    originalNames[key] = name
+  }
+  const names: Record<string, string> = { ...originalNames }
+  const problems: string[] = []
+  for (const [key, rawName] of Object.entries(overrides)) {
+    const name = typeof rawName === 'string' ? rawName.trim() : ''
+    if (!(key in names)) {
+      problems.push(`Unknown challenge key "${key}" in challenges.displayNames`)
+    } else if (nonRenamableChallengeKeys.includes(key)) {
+      problems.push(`Challenge "${key}" cannot be renamed via challenges.displayNames`)
+    } else if (name === '') {
+      problems.push(`Empty display name for challenge "${key}" in challenges.displayNames`)
+    } else {
+      names[key] = name
+    }
+  }
+  let reverted = true
+  while (reverted) { // reverting one name can cause a new clash, so repeat until all names are unique
+    reverted = false
+    const keysByName = new Map<string, string[]>()
+    for (const [key, name] of Object.entries(names)) {
+      keysByName.set(name, [...(keysByName.get(name) ?? []), key])
+    }
+    for (const [name, keys] of keysByName) {
+      if (keys.length < 2) continue
+      for (const key of keys) {
+        if (names[key] !== originalNames[key]) {
+          problems.push(`Display name "${name}" for challenge "${key}" is not unique and was ignored`)
+          names[key] = originalNames[key]
+          reverted = true
+        }
+      }
+    }
+  }
+  return { names, problems }
+}
+
+// Replaces quoted references to renamed challenges, e.g. 'solve the "DOM XSS" challenge', with their display names
+// in a single pass, so a new name that equals another challenge's old name is not replaced again
+export function replaceQuotedChallengeNames (text: string, renames: Array<[string, string]>): string {
+  if (renames.length === 0) {
+    return text
+  }
+  const newNames = new Map(renames)
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`"(${renames.map(([from]) => escape(from)).join('|')})"`, 'g')
+  return text.replace(pattern, (match: string, name: string) => `"${newNames.get(name) ?? name}"`)
+}
+
 export function isChallengeEnabled (challenge: Challenge): boolean {
   const { enabled } = getChallengeEnablementStatus(challenge)
   return enabled

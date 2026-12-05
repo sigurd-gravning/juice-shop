@@ -13,6 +13,7 @@ import { type ChallengeInstruction } from '../'
 
 export const LoginJimInstruction: ChallengeInstruction = {
   name: 'Login Jim',
+  key: 'loginJimChallenge',
   hints: [
     {
       text:

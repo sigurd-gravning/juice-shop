@@ -40,6 +40,11 @@ const challengeInstructions: ChallengeInstruction[] = [
 
 export interface ChallengeInstruction {
   name: string
+  /**
+   * Key of the challenge the tutorial belongs to. Tutorials are found by key or by upstream name, so they keep
+   * working when a challenge is renamed via the challenges.displayNames configuration.
+   */
+  key?: string
   hints: ChallengeHint[]
 }
 
@@ -173,8 +178,12 @@ async function waitForCancel (element: HTMLElement) {
   })
 }
 
-export function hasInstructions (challengeName: string): boolean {
-  return challengeInstructions.find(({ name }) => name === challengeName) !== undefined
+function findInstruction (challengeKeyOrName: string): ChallengeInstruction | undefined {
+  return challengeInstructions.find(({ key, name }) => key === challengeKeyOrName || name === challengeKeyOrName)
+}
+
+export function hasInstructions (challengeKeyOrName: string): boolean {
+  return findInstruction(challengeKeyOrName) !== undefined
 }
 
 function isElementInViewport (el: HTMLElement): boolean {
@@ -187,8 +196,8 @@ function isElementInViewport (el: HTMLElement): boolean {
   )
 }
 
-export async function startHackingInstructorFor (challengeName: string): Promise<void> {
-  const challengeInstruction = challengeInstructions.find(({ name }) => name === challengeName) ?? TutorialUnavailableInstruction
+export async function startHackingInstructorFor (challengeKeyOrName: string): Promise<void> {
+  const challengeInstruction = findInstruction(challengeKeyOrName) ?? TutorialUnavailableInstruction
 
   for (const hint of challengeInstruction.hints) {
     if (hint.skipIf && await hint.skipIf()) {

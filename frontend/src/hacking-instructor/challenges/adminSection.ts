@@ -13,6 +13,7 @@ import { type ChallengeInstruction } from '../'
 
 export const AdminSectionInstruction: ChallengeInstruction = {
   name: 'Admin Section',
+  key: 'adminSectionChallenge',
   hints: [
     {
       text: 'For this challenge, you need to be logged in as an admin. If you have not done so yet, solve the admin login challenge first. Otherwise, log in as an admin.',

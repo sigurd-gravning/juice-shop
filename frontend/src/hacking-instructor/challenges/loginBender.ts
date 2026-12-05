@@ -16,13 +16,14 @@ import { type ChallengeInstruction } from '../'
 
 export const LoginBenderInstruction: ChallengeInstruction = {
   name: 'Login Bender',
+  key: 'loginBenderChallenge',
   hints: [
     {
       text:
         '💡 **Prerequisite:** This challenge builds on SQL Injection techniques. We recommend solving the **Login Admin** challenge first to learn the basics. Double-click to continue anyway.',
       fixture: 'app-navbar',
       resolved: waitInMs(15000),
-      skipIf: () => isChallengeSolved('Login Admin')
+      skipIf: () => isChallengeSolved('loginAdminChallenge')
     },
     {
       text:

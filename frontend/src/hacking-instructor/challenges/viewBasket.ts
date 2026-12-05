@@ -11,6 +11,7 @@ import { type ChallengeInstruction } from '../'
 
 export const ViewBasketInstruction: ChallengeInstruction = {
   name: 'View Basket',
+  key: 'basketAccessChallenge',
   hints: [
     {
       text:

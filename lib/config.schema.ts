@@ -114,7 +114,8 @@ export const ChallengesSchema = z.object({
   safetyMode: z.enum(['enabled', 'disabled', 'auto']).optional(),
   csafHashValue: z.string(),
   metricsIgnoredUserAgents: z.array(z.string()).optional(),
-  hiddenTags: z.array(z.string()).optional()
+  hiddenTags: z.array(z.string()).optional(),
+  displayNames: z.record(z.string(), z.string()).optional()
 })
 
 export const HackingInstructorSchema = z.object({

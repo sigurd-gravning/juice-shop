@@ -14,6 +14,7 @@ import { type ChallengeInstruction } from '../'
 
 export const LoginAdminInstruction: ChallengeInstruction = {
   name: 'Login Admin',
+  key: 'loginAdminChallenge',
   hints: [
     {
       text:

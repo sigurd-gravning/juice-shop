@@ -12,6 +12,7 @@ import { type ChallengeInstruction } from '../'
 
 export const BonusPayloadInstruction: ChallengeInstruction = {
   name: 'Bonus Payload',
+  key: 'xssBonusChallenge',
   hints: [
     {
       text:

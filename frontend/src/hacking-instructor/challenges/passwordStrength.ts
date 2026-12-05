@@ -14,6 +14,7 @@ import { type ChallengeInstruction } from '../'
 
 export const PasswordStrengthInstruction: ChallengeInstruction = {
   name: 'Password Strength',
+  key: 'weakPasswordChallenge',
   hints: [
     {
       text:

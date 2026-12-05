@@ -354,6 +354,20 @@ describe('ChallengeCard', () => {
             expect(school).toBeTruthy()
         })
 
+        it('should look up and start the tutorial by challenge key, so renamed challenges keep their tutorial', () => {
+            const hasInstructions = vi.fn().mockReturnValue(true)
+            const startHackingInstructorFor = vi.fn().mockResolvedValue(undefined)
+            component.hasInstructions = hasInstructions
+            component.startHackingInstructorFor = startHackingInstructorFor
+            fixture.componentRef.setInput('challenge', { ...defaultChallenge, key: 'localXssChallenge', name: 'A renamed challenge' })
+            fixture.detectChanges()
+            expect(hasInstructions).toHaveBeenCalledWith('localXssChallenge')
+            const instructorBadge = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.badge-group button.badge'))
+                .find((el) => el.querySelector('mat-icon')?.textContent?.includes('school_outline')) as HTMLElement
+            instructorBadge.click()
+            expect(startHackingInstructorFor).toHaveBeenCalledWith('localXssChallenge')
+        })
+
         it('should apply highlight-button class to hacking-instructor badge when highlightTutorial is true', () => {
             component.hasInstructions = () => true
             fixture.componentRef.setInput('challenge', { ...defaultChallenge, name: 'X' })

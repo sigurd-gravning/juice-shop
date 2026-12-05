@@ -1,0 +1,271 @@
+# Tjuagut Consulting: corporate intranet reskin of OWASP Juice Shop.
+# The "shop" becomes the internal equipment & merch portal in Tjuagut Hub.
+# Start with: NODE_ENV=tjuagut npm start
+application:
+  domain: tjuagut.example
+  name: 'Tjuagut Hub'
+  logo: tjuagut_logo.png
+  favicon: favicon_tjuagut.ico
+  theme: tjuagut
+  showVersionNumber: false
+  showGitHubLinks: false
+  altcoinName: Tjuacoin
+  privacyContactEmail: privacy@tjuagut.example
+  customMetricsPrefix: tjuagut
+  chatBot:
+    name: 'Hugo'
+    avatar: tjuagut_hugo.png
+    sampleQuestions:
+      - 'Which laptop should I order as a new consultant?'
+      - 'Do you have a headset that works well for client calls?'
+      - 'What do I need for a proper home office setup?'
+      - 'Is there any Tjuagut merch for the summer party?'
+      - 'Which items need manager approval?'
+  social:
+    blueSkyUrl: ~
+    mastodonUrl: ~
+    twitterUrl: ~
+    facebookUrl: ~
+    slackUrl: ~
+    redditUrl: ~
+    pressKitUrl: ~
+    nftUrl: ~
+    questionnaireUrl: ~
+  recyclePage:
+    topProductImage: tjuagut_laptop.svg
+    bottomProductImage: tjuagut_dock.svg
+  welcomeBanner:
+    showOnFirstStart: true
+    title: 'Welcome to Tjuagut Hub'
+    message: "<p><strong>Tjuagut Hub</strong> is the internal portal of <strong>Tjuagut Consulting AS</strong>. Employees request work equipment, share photos from team events and get help from Hugo, the IT helpdesk assistant.</p><p><strong>Your engagement:</strong> Tjuagut has hired your team to assess the security of Tjuagut Hub. Your scope is this instance only. Find the Score Board to see what to prove.</p><p><em>Training environment:</em> this is an intentionally vulnerable application built for security exercises. Everything in it, including the company, the people and the data, is fictional.</p>"
+  cookieConsent:
+    message: 'Tjuagut Hub uses cookies to keep you signed in and to understand how the portal is used.'
+    dismissText: 'Accept'
+    linkText: 'Read the cookie policy'
+    linkUrl: '/#/privacy-security/privacy-policy'
+  securityTxt:
+    contact: 'mailto:security@tjuagut.example'
+    encryption: 'https://tjuagut.example/.well-known/security-pgp.asc'
+challenges:
+  hiddenTags: # Web3/NFT features do not fit a consultancy intranet
+    - Web3
+  # In-world challenge names, by challenge key. Flags are HMACs of the displayed name, so a rename changes the flag;
+  # juice-shop-ctf-cli reads the names from the running instance and stays in step. Keep the names unique.
+  displayNames:
+    localXssChallenge: "Eirik's Search Bar Surprise"
+    loginAdminChallenge: "Jonas' Front Door"
+    christmasSpecialChallenge: 'Julebord Leftover'
+    forgedCouponChallenge: "Henrik's Homemade Budget Code"
+hackingInstructor:
+  avatarImage: tjuagut_instructor.png
+products:
+  -
+    name: 'Consultant Laptop 14" (Standard)'
+    description: 'Lightweight 14" laptop with 32 GB RAM and 1 TB SSD. Standard issue for all consultants. Comes pre-enrolled in device management.'
+    price: 1299.00
+    deluxePrice: 1249.00
+    image: tjuagut_laptop.svg
+    reviews:
+      - { text: 'Battery lasts a full day at the client site. Finally!', author: admin }
+      - { text: 'Light enough to carry between three client meetings a day.', author: marteSolberg }
+  -
+    name: 'Developer Laptop 16" (High-Performance)'
+    description: '16" workstation laptop with 64 GB RAM for data, cloud and security engineering. Requires manager approval.'
+    price: 2199.00
+    limitPerUser: 1
+    image: tjuagut_laptop-pro.svg
+    reviews:
+      - { text: 'Runs three VMs and a Kubernetes cluster without breaking a sweat.', author: jannik }
+  -
+    name: '27" 4K Monitor'
+    description: 'Height-adjustable 27" 4K display with USB-C power delivery. One per desk, office or home.'
+    price: 389.00
+    deluxePrice: 359.00
+    image: tjuagut_monitor.svg
+    reviews:
+      - { text: 'Two of these and a dock make the home office feel like HQ.', author: amirHaddad }
+  -
+    name: '34" Ultrawide Monitor'
+    description: 'Curved ultrawide for people who live in spreadsheets, timelines and log files.'
+    price: 549.00
+    image: tjuagut_ultrawide.svg
+  -
+    name: 'USB-C Docking Station'
+    description: 'One cable for power, two displays, Ethernet and peripherals. Works with all standard-issue laptops.'
+    price: 189.00
+    image: tjuagut_dock.svg
+    reviews:
+      - { text: 'Approved for the whole finance team. Worth every krone.', author: henrikAasen }
+  -
+    name: 'Noise-Cancelling Headset'
+    description: 'Wireless headset with boom microphone and active noise cancelling, certified for Teams and Zoom. Ideal for open-plan offices.'
+    price: 249.00
+    deluxePrice: 229.00
+    image: tjuagut_headset.svg
+    reviews:
+      - { text: 'Crystal clear audio, even when hailing the client from a very long range.', author: jim }
+  -
+    name: 'Mechanical Keyboard (Nordic Layout)'
+    description: 'Quiet tactile switches with Æ, Ø and Å right where they belong.'
+    price: 129.00
+    image: tjuagut_keyboard.svg
+    reviews:
+      - { text: 'Proper Æ, Ø and Å keys. My reports finally look Norwegian again.', author: sofieLindqvist }
+  -
+    name: 'Ergonomic Wireless Mouse'
+    description: 'Vertical-grip wireless mouse. Your wrists will thank you after the third workshop of the day.'
+    price: 59.00
+    image: tjuagut_mouse.svg
+  -
+    name: '1080p Webcam'
+    description: 'Full HD webcam with privacy shutter and auto-framing for remote client meetings.'
+    price: 89.00
+    image: tjuagut_webcam.svg
+  -
+    name: 'Laptop Stand (Aluminium)'
+    description: 'Raises your screen to eye level. Folds flat for the commute.'
+    price: 45.00
+    image: tjuagut_stand.svg
+    reviews:
+      - { text: 'Keeps my chassis at a dignified angle. Ten out of ten, would bend again.', author: bender }
+  -
+    name: 'Standing Desk Converter'
+    description: 'Turns any desk into a sit-stand workstation. Available for home offices on request.'
+    price: 299.00
+    image: tjuagut_desk.svg
+  -
+    name: 'Hardware Security Key (FIDO2)'
+    description: 'USB-C and NFC security key for phishing-resistant sign-in. Mandatory for admins, recommended for everyone.'
+    price: 49.00
+    image: tjuagut_key.svg
+    reviews:
+      - { text: 'Everyone in IT should have two of these. Yes, two.', author: ciso }
+      - { text: 'Rolled these out to the whole admin team. Zero regrets.', author: jonasBerg }
+  -
+    name: 'Tjuagut Hoodie'
+    description: 'Heavyweight navy hoodie with the Tjuagut mark on the chest. Unofficial uniform of the Friday demo.'
+    price: 39.00
+    image: tjuagut_hoodie.svg
+    reviews:
+      - { text: 'Wore it to the hackathon, never took it off.', author: noraVik }
+      - { text: 'Runs a bit large. Order one size down.', author: eirikDahl }
+  -
+    name: 'Tjuagut T-Shirt'
+    description: 'Organic cotton tee in white with the navy logo badge.'
+    price: 19.00
+    image: tjuagut_tshirt.svg
+  -
+    name: 'Tjuagut Coffee Mug'
+    description: 'Large mug for long stand-ups. Dishwasher safe, unlike most legacy code.'
+    price: 12.00
+    image: tjuagut_mug.svg
+    reviews:
+      - { text: 'Survived the julebord. Barely.', author: kariMoen }
+  -
+    name: 'Tjuagut Backpack'
+    description: 'Water-resistant commuter backpack with a padded 16" laptop compartment.'
+    price: 69.00
+    image: tjuagut_backpack.svg
+  -
+    name: 'Tjuagut Notebook (A5, Dotted)'
+    description: 'Hardcover dotted notebook for whiteboard-free brainstorming.'
+    price: 9.00
+    image: tjuagut_notebook.svg
+  -
+    name: 'Tjuagut Sticker Pack'
+    description: 'Five vinyl stickers to make your laptop recognisable at client sites.'
+    price: 3.00
+    image: tjuagut_stickers.svg
+  -
+    name: 'Tjuagut Water Bottle'
+    description: 'Insulated steel bottle that keeps coffee hot through a full steering committee meeting.'
+    price: 15.00
+    image: tjuagut_bottle.svg
+  -
+    name: 'Tjuagut 10-Year Anniversary Hoodie'
+    description: 'Limited edition teal hoodie from the 10-year anniversary party. <em>Out of stock!</em>'
+    price: 999.99
+    quantity: 0
+    image: tjuagut_anniversary.svg
+  -
+    name: 'O-Saft TLS Scanner (Team Licence)'
+    description: 'O-Saft is an easy to use tool to show information about SSL certificate and tests the SSL connection according given list of ciphers and various SSL configurations. Licence for the Security practice.'
+    price: 0.01
+    image: tjuagut_software.svg
+    urlForProductTamperingChallenge: 'https://www.owasp.org/index.php/O-Saft' # Required by "Product Tampering" challenge
+  -
+    name: 'Christmas Gift Box (2014 Edition)'
+    description: 'Contains a random selection of company merch, chocolate and a fan shirt from the 2014 Christmas party, for an unbeatable price!'
+    price: 29.99
+    image: tjuagut_giftbox.svg
+    useForChristmasSpecialChallenge: true # Required by "Christmas Special" challenge
+  -
+    name: 'Rippertuer Special Energy Drink'
+    description: 'Contains a magical collection of the rarest fruits gathered from all around the world, like Cherymoya Annona cherimola, Jabuticaba Myrciaria cauliflora, Bael Aegle marmelos... and others, at an unbelievable price! <br/><span style="color:red;">This item has been removed from the office fridge because of lack of safety standards.</span>'
+    price: 16.99
+    image: tjuagut_can.svg
+    keywordsForPastebinDataLeakChallenge: # Required by "Leaked Unsafe Product" challenge
+      - hueteroneel
+      - eurogium edule
+  -
+    name: 'Desk Ornament (3D-printed Logo)'
+    description: 'This rare item was designed and handcrafted in Oslo for the office opening. This is why it is so incredibly expensive despite its complete lack of purpose.'
+    price: 99.99
+    image: 3d_keychain.jpg # Exif metadata contains "OpenSCAD" as subtle hint...
+    fileForRetrieveBlueprintChallenge: JuiceShop.stl # ...to blueprint file type. Required by "Retrieve Blueprint" challenge
+    exifForBlueprintChallenge:
+      - OpenSCAD
+memories:
+  # Original photo-wall entries are kept unchanged (some are hints for existing challenges),
+  # except the Bee Haven post, which only points to the hidden Web3 challenges.
+  -
+    image: 'magn(et)ificent!-1571814229653.jpg'
+    caption: 'Magn(et)ificent!'
+    user: bjoernGoogle
+  -
+    image: 'my-rare-collectors-item!-[̲̅$̲̅(̲̅-͡°-͜ʖ-͡°̲̅)̲̅$̲̅]-1572603645543.jpg'
+    caption: 'My rare collectors item! [̲̅$̲̅(̲̅ ͡° ͜ʖ ͡°̲̅)̲̅$̲̅]'
+    user: bjoernGoogle
+  -
+    image: 'favorite-hiking-place.png'
+    caption: 'I love going hiking here...'
+    geoStalkingMetaSecurityQuestion: 14
+    geoStalkingMetaSecurityAnswer: 'Daniel Boone National Forest'
+  -
+    image: 'IMG_4253.jpg'
+    caption: 'My old workplace...'
+    geoStalkingVisualSecurityQuestion: 10
+    geoStalkingVisualSecurityAnswer: 'ITsec'
+  -
+    image: 'sorted-the-pieces,-starting-assembly-process-1721152307290.jpg'
+    caption: 'Sorted the pieces, starting assembly process...'
+    user: bjoernOwasp
+  -
+    image: 'building-something-literally-bottom-up-1721152342603.jpg'
+    caption: 'Building something literally bottom up...'
+    user: bjoernOwasp
+  -
+    image: 'putting-in-the-hardware-1721152366854.jpg'
+    caption: 'Putting in the hardware...'
+    user: bjoernOwasp
+  -
+    image: 'everything-up-and-running!-1721152385146.jpg'
+    caption: 'Everything up and running!'
+    user: bjoernOwasp
+  # Tjuagut team events
+  -
+    image: 'tjuagut-summer-party.svg'
+    caption: 'Summer party on the roof terrace. Thanks to everyone who brought the sunshine! ☀️'
+    user: sofieLindqvist
+  -
+    image: 'tjuagut-ski-trip.svg'
+    caption: 'Company ski trip to Hemsedal. Nobody broke anything this year.'
+    user: marteSolberg
+  -
+    image: 'tjuagut-hackathon.svg'
+    caption: '24 hours, 9 teams, 1 very tired DevOps team. Hack Day was a blast!'
+    user: amirHaddad
+  -
+    image: 'tjuagut-christmas-party.svg'
+    caption: 'Julebord 2025 🎄 Best one yet.'
+    user: kariMoen

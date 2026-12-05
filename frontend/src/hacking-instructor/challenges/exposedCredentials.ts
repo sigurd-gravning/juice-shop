@@ -13,6 +13,7 @@ import { type ChallengeInstruction } from '../'
 
 export const ExposedCredentialsInstruction: ChallengeInstruction = {
   name: 'Exposed credentials',
+  key: 'exposedCredentialsChallenge',
   hints: [
     {
       text:
