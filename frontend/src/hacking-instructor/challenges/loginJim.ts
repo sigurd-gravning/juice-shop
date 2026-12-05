@@ -43,7 +43,7 @@ export const LoginJimInstruction: ChallengeInstruction = {
     },
     {
       text:
-        "So, let's go find out Jim's email! Luckily the shop is very bad with privacy and leaks emails in different places, for instance in the product reviews.",
+        "So, let's go find out Jim's email! Luckily the portal is very bad with privacy and leaks emails in different places, for instance in the product reviews.",
       fixture: 'app-navbar',
       resolved: waitInMs(15000)
     },

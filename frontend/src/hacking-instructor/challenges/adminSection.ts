@@ -5,7 +5,7 @@
 
 import {
   waitInMs,
-  waitForElementToGetClicked,
+  waitForElementToBeVisible,
   waitForAngularRouteToBeVisited,
   waitForAdminLogIn
 } from '../helpers/helpers'
@@ -21,10 +21,10 @@ export const AdminSectionInstruction: ChallengeInstruction = {
       resolved: waitForAdminLogIn()
     },
     {
-      text: 'A good way to start looking for an admin section is by understanding what technologies a website is built on. One way to do this is by clicking through the website and being attentive to hints. Start by opening the side menu (the hamburger icon in the top left corner).',
+      text: 'A good way to start looking for an admin section is by understanding what technologies a website is built on. One way to do this is by clicking through the website and being attentive to hints. Start by looking at the side menu. If it is hidden, open it with the hamburger icon in the top left corner.',
       fixture: '.fill-remaining-space',
       unskippable: true,
-      resolved: waitForElementToGetClicked('button[aria-label="Open Sidenav"]')
+      resolved: waitForElementToBeVisible('.appVersion')
     },
     {
       text: 'Inspect those icons. Can you guess what they are?',

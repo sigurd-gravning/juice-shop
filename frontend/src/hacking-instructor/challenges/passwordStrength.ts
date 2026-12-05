@@ -80,7 +80,7 @@ export const PasswordStrengthInstruction: ChallengeInstruction = {
     },
     {
       text:
-        '🎉 Congratulations! You have been logged in as the **administrator** of the shop thanks to his very ill chosen password!',
+        '🎉 Congratulations! You have been logged in as the **administrator** of the portal thanks to his very ill chosen password!',
       fixture: 'app-navbar',
       resolved: waitInMs(20000)
     }

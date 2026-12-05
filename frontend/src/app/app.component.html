@@ -4,8 +4,8 @@
   -->
 
 <mat-sidenav-container fullscreen>
-  <mat-sidenav #sidenav mode="over">
-    <sidenav (sidenavToggle)="sidenav.toggle()"></sidenav>
+  <mat-sidenav #sidenav [mode]="isDocked ? 'side' : 'over'" [opened]="isDocked" class="intranet-sidenav">
+    <sidenav (sidenavToggle)="onSidenavLinkClicked(sidenav)"></sidenav>
   </mat-sidenav>
   <app-navbar (sidenavToggle)="sidenav.toggle()"></app-navbar>
   <app-server-started-notification></app-server-started-notification>

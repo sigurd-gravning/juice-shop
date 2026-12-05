@@ -14,7 +14,7 @@ export const ForgedFeedbackInstruction: ChallengeInstruction = {
   hints: [
     {
       text:
-          'To start this challenge, first go to the _Customer Feedback_ page.',
+          'To start this challenge, first go to the _Feedback to IT & Management_ page.',
       fixture: 'app-navbar',
       fixtureAfter: true,
       unskippable: true,

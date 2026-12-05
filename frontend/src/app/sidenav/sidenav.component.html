@@ -79,7 +79,7 @@
         }
         @if (isLoggedIn()) {
           <a mat-list-item routerLink="/recycle"
-            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to recycling page">
+            (click)="onToggleSidenav(); showOrdersSubmenu = !showOrdersSubmenu" aria-label="Go to hardware return page">
             <mat-icon>
               autorenew
             </mat-icon>
@@ -223,7 +223,7 @@
   <mat-divider class="show-lt-md-only"></mat-divider>
 
   <h3 mat-subheader class="side-subHeader" translate>TITLE_CONTACT</h3>
-  <a mat-list-item routerLink="/contact" (click)="onToggleSidenav();" aria-label="Go to contact us page">
+  <a mat-list-item routerLink="/contact" (click)="onToggleSidenav();" aria-label="Go to feedback page">
     <mat-icon>feedback</mat-icon>
     <span class="menu-text truncate">
       {{"SECTION_CUSTOMER_FEEDBACK" | translate}}
@@ -231,7 +231,7 @@
   </a>
   @if (isLoggedIn()) {
     <a mat-list-item routerLink="/complain" (click)="onToggleSidenav();"
-      aria-label="Go to complain page">
+      aria-label="Go to helpdesk ticket page">
       <mat-icon>sentiment_dissatisfied</mat-icon>
       <span class="menu-text truncate">
         {{"NAV_COMPLAIN" | translate}}
@@ -256,7 +256,7 @@
       {{"TITLE_ABOUT" | translate}}
     </span>
   </a>
-  <a mat-list-item routerLink="/photo-wall" (click)="onToggleSidenav()" aria-label="Go to photo wall">
+  <a mat-list-item routerLink="/photo-wall" (click)="onToggleSidenav()" aria-label="Go to team wall">
     <mat-icon>camera</mat-icon>
     <span class="menu-text truncate">
       {{"LABEL_PHOTO_WALL" | translate}}

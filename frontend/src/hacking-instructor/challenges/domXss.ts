@@ -33,7 +33,7 @@ export const DomXssInstruction: ChallengeInstruction = {
       resolved: waitForElementsInnerHtmlToBe('#searchValue', 'owasp')
     },
     {
-      text: 'Nice! You should now see many cool OWASP-related products.',
+      text: 'Nice! The results page shows your search term right above the results.',
       fixture: '#product-search-fixture',
       resolved: waitInMs(8000)
     },

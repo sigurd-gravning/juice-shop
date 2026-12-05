@@ -33,6 +33,15 @@ const customizeApplication = async () => {
   if (config.get('application.chatBot')) {
     void customizeChatbotAvatar()
   }
+  customizeExposedCredentials()
+}
+
+// Keeps the hard-coded testing credentials in the frontend bundle in line with the configured domain (also after domain changes)
+const customizeExposedCredentials = () => {
+  const mainBundle = 'frontend/dist/frontend/main.js'
+  if (fs.existsSync(mainBundle)) {
+    utils.replaceInFile(mainBundle, /testing@[a-zA-Z0-9.-]+(?=['"`])/, `testing@${config.get<string>('application.domain')}`)
+  }
 }
 
 const customizeLogo = async () => {

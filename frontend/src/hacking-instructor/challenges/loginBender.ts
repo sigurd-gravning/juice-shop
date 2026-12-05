@@ -53,7 +53,7 @@ export const LoginBenderInstruction: ChallengeInstruction = {
     },
     {
       text:
-        "So, let's go find out Bender's email! Luckily the shop is very bad with privacy and leaks emails in different places, for instance in the user feedback.",
+        "So, let's go find out Bender's email! Luckily the portal is very bad with privacy and leaks emails in different places, for instance in the user feedback.",
       fixture: 'app-navbar',
       resolved: waitInMs(15000)
     },

@@ -8,3 +8,8 @@
 .mat-sidenav {
   width: 280px;
 }
+
+.intranet-sidenav.mat-drawer-side {
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: none;
+}

@@ -34,11 +34,16 @@ import { MatSnackBarModule } from '@angular/material/snack-bar'
 import { MatSearchBarComponent } from './mat-search-bar/mat-search-bar.component'
 import { CookieModule } from 'ngy-cookie'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { BreakpointObserver } from '@angular/cdk/layout'
+import { BehaviorSubject } from 'rxjs'
+import { vi } from 'vitest'
 
 describe('AppComponent', () => {
   let app: AppComponent
+  let viewport: BehaviorSubject<{ matches: boolean, breakpoints: Record<string, boolean> }>
 
   beforeEach(async () => {
+    viewport = new BehaviorSubject({ matches: false, breakpoints: {} })
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule,
         MatToolbarModule,
@@ -65,7 +70,7 @@ describe('AppComponent', () => {
         ServerStartedNotificationComponent,
         MatSearchBarComponent,
         AppComponent],
-      providers: [TranslateService, LoginGuard, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideZoneChangeDetection()]
+      providers: [TranslateService, LoginGuard, { provide: BreakpointObserver, useValue: { observe: () => viewport } }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting(), provideZoneChangeDetection()]
     }).compileComponents()
   })
 
@@ -77,5 +82,29 @@ describe('AppComponent', () => {
 
   it('should create the app', () => {
     expect(app).toBeTruthy()
+  })
+
+  describe('side menu docking', () => {
+    it('should float the side menu on small screens', () => {
+      expect(app.isDocked).toBe(false)
+    })
+
+    it('should dock the side menu on wide screens', () => {
+      viewport.next({ matches: true, breakpoints: {} })
+      expect(app.isDocked).toBe(true)
+    })
+
+    it('should keep the docked side menu open when a link is clicked', () => {
+      viewport.next({ matches: true, breakpoints: {} })
+      const sidenav = { toggle: vi.fn() }
+      app.onSidenavLinkClicked(sidenav as any)
+      expect(sidenav.toggle).not.toHaveBeenCalled()
+    })
+
+    it('should close the floating side menu when a link is clicked', () => {
+      const sidenav = { toggle: vi.fn() }
+      app.onSidenavLinkClicked(sidenav as any)
+      expect(sidenav.toggle).toHaveBeenCalled()
+    })
   })
 })

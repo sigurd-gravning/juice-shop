@@ -899,3 +899,80 @@ div.mdc-card {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
+
+// --- Tjuagut Hub intranet layout polish ---
+// Side navigation: white panel with grouped, rounded entries
+.tjuagut-theme .intranet-sidenav {
+  background-color: #fff;
+
+  .mat-mdc-toolbar,
+  mat-toolbar {
+    box-shadow: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mat-mdc-list-item {
+    border-radius: 6px;
+    margin-block: $space-3xs;
+    margin-inline: $space-xs;
+    width: auto;
+  }
+
+  .mat-mdc-list-item:hover {
+    background-color: rgba(31, 78, 140, 0.08);
+  }
+
+  .mat-mdc-subheader,
+  .side-subHeader {
+    color: #6b7686;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mat-icon {
+    color: #1f4e8c;
+  }
+
+  .appVersion {
+    color: #6b7686;
+    border-top: 1px solid #dde3ea;
+  }
+}
+
+.tjuagut-theme {
+  // Page headings: flat panel with an accent rule instead of a floating card
+  .heading.mat-elevation-z6 {
+    box-shadow: none;
+    background-color: transparent;
+    border-bottom: 2px solid #0e9f8e;
+    border-radius: 0;
+    font-weight: 600;
+    color: #14233c;
+  }
+
+  // Equipment catalog cards
+  .products-grid .mat-mdc-card,
+  .products-grid .mdc-card {
+    transition: box-shadow 120ms ease, transform 120ms ease;
+  }
+
+  .products-grid .mat-mdc-card:hover,
+  .products-grid .mdc-card:hover {
+    box-shadow: 0 6px 18px rgba(20, 35, 60, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .paginator.mat-elevation-z6,
+  .emptyState.mat-elevation-z6 {
+    box-shadow: none;
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+  }
+
+  // Top bar search field reads as a corporate global search
+  .search-area {
+    border-radius: 6px;
+  }
+}

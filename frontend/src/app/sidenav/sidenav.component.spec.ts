@@ -412,7 +412,7 @@ describe('SidenavComponent', () => {
             fixture.detectChanges()
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('a[aria-label="Go to order history page"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to recycling page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to hardware return page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to saved address page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to saved payment methods page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to wallet page"]')).toBeTruthy()
@@ -441,7 +441,7 @@ describe('SidenavComponent', () => {
             fixture.detectChanges()
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('a[aria-label="Logout"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to complain page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to helpdesk ticket page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to deluxe membership page"]')).toBeTruthy()
             localStorage.removeItem('token')
         })
@@ -451,16 +451,16 @@ describe('SidenavComponent', () => {
             fixture.detectChanges()
             const compiled: HTMLElement = fixture.nativeElement
             expect(compiled.querySelector('a[aria-label="Logout"]')).toBeNull()
-            expect(compiled.querySelector('a[aria-label="Go to complain page"]')).toBeNull()
+            expect(compiled.querySelector('a[aria-label="Go to helpdesk ticket page"]')).toBeNull()
             expect(compiled.querySelector('a[aria-label="Go to deluxe membership page"]')).toBeNull()
         })
 
         it('should always render contact, AI chat, about and photo wall entries', () => {
             const compiled: HTMLElement = fixture.nativeElement
-            expect(compiled.querySelector('a[aria-label="Go to contact us page"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to feedback page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to AI chat page"]')).toBeTruthy()
             expect(compiled.querySelector('a[aria-label="Go to about us page"]')).toBeTruthy()
-            expect(compiled.querySelector('a[aria-label="Go to photo wall"]')).toBeTruthy()
+            expect(compiled.querySelector('a[aria-label="Go to team wall"]')).toBeTruthy()
         })
 
         it('should render the score-board link when scoreBoardVisible is true', () => {

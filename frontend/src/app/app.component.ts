@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { Component, ChangeDetectionStrategy } from '@angular/core'
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core'
+import { BreakpointObserver } from '@angular/cdk/layout'
 import { dom } from '@fortawesome/fontawesome-svg-core'
 import { RouterOutlet } from '@angular/router'
 import { WelcomeComponent } from './welcome/welcome.component'
@@ -24,4 +25,23 @@ dom.watch()
   imports: [MatSidenavContainer, MatSidenav, SidenavComponent, NavbarComponent, ServerStartedNotificationComponent, ChallengeSolvedNotificationComponent, CtfSystemWideNotificationComponent, WelcomeComponent, RouterOutlet]
 })
 export class AppComponent {
+  private readonly breakpointObserver = inject(BreakpointObserver)
+  private readonly changeDetectorRef = inject(ChangeDetectorRef)
+
+  // On wide screens the side menu is docked permanently, like a typical intranet navigation
+  public isDocked = false
+
+  constructor () {
+    this.breakpointObserver.observe('(min-width: 1280px)').subscribe((state) => {
+      this.isDocked = state.matches
+      this.changeDetectorRef.markForCheck()
+    })
+  }
+
+  // Links in the side menu close it only when it floats over the content
+  onSidenavLinkClicked (sidenav: MatSidenav) {
+    if (!this.isDocked) {
+      void sidenav.toggle()
+    }
+  }
 }

@@ -128,6 +128,21 @@ export function waitForElementToGetClicked (elementSelector: string) {
   }
 }
 
+export function waitForElementToBeVisible (elementSelector: string) {
+  return async () => {
+    while (true) {
+      const element = document.querySelector(elementSelector)
+      const isVisible = typeof element?.checkVisibility === 'function'
+        ? element.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+        : element !== null && getComputedStyle(element).visibility !== 'hidden'
+      if (isVisible) {
+        break
+      }
+      await sleep(100)
+    }
+  }
+}
+
 export function waitForElementsInnerHtmlToBe (elementSelector: string, value: string) {
   return async () => {
     while (true) {

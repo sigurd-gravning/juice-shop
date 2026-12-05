@@ -1087,7 +1087,7 @@
   description: 'Perform a <i>persisted</i> XSS attack with <code>&lt;iframe src="javascript:alert(`xss`)"&gt;</code> bypassing a <i>server-side</i> security mechanism.'
   difficulty: 4
   hints:
-    - 'The "Comment" field in the "Customer Feedback" screen is where you want to put your focus on.'
+    - 'The "Comment" field in the "Feedback to IT & Management" screen is where you want to put your focus on.'
     - 'The Comment field in the Contact Us screen is where you want to put your focus on.'
     - 'The attack payload <iframe src="javascript:alert(`xss)">` will not be rejected by any validator but stripped from the comment before persisting it.'
     - 'Look for possible dependencies related to input processing in the package.json.bak you harvested earlier.'
@@ -1174,7 +1174,7 @@
   description: 'Upload a file larger than 100 kB.'
   difficulty: 3
   hints:
-    - 'You can attach a small file to the "Complaint" form. Investigate how this upload actually works.'
+    - 'You can attach a small file to the "Helpdesk Ticket" form. Investigate how this upload actually works.'
     - 'First you should try to understand how the file upload is actually handled on the client and server side.'
     - 'With this understanding you need to find a "weak spot" in the right place and have to craft an exploit for it.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'
@@ -1185,7 +1185,7 @@
   description: 'Upload a file that has no .pdf or .zip extension.'
   difficulty: 3
   hints:
-    - 'You can attach a PDF or ZIP file to the "Complaint" form. Investigate how this upload actually works.'
+    - 'You can attach a PDF or ZIP file to the "Helpdesk Ticket" form. Investigate how this upload actually works.'
     - 'If you solved the "Upload a file larger than 100 kB" challenge, you should try to apply the same solution here'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'
   key: uploadTypeChallenge
@@ -1245,7 +1245,7 @@
   description: '<a href="/#/contact">Inform Tjuagut IT</a> about a high-severity vulnerability caused by one of its directly used dependencies. (Mention the exact library name and version in your comment)'
   difficulty: 4
   hints:
-    - 'Report one of two possible answers via the "Customer Feedback" form. Do not forget to submit the library''s version as well.'
+    - 'Report one of two possible answers via the "Feedback to IT & Management" form. Do not forget to submit the library''s version as well.'
     - 'Look for possible dependencies related to security in the package.json.bak you probably harvested earlier during the Access a developer’s forgotten backup file challenge.'
     - 'Do some research on the internet for known security issues in the most suspicious application dependencies.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html'
@@ -1256,7 +1256,7 @@
   description: '<a href="/#/contact">Inform Tjuagut IT</a> about an algorithm or library it should definitely not use the way it does.'
   difficulty: 2
   hints:
-    - 'Report one of five possible answers via the "Customer Feedback" form.'
+    - 'Report one of five possible answers via the "Feedback to IT & Management" form.'
     - 'Cryptographic functions only used in the "Apply some advanced cryptanalysis to find the real easter egg" challenge do not count as they are only a developer’s prank and not a serious security problem.'
   mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html'
   key: weirdCryptoChallenge
@@ -1342,7 +1342,7 @@
   description: 'Retrieve the photo of Bjoern''s cat in "melee combat-mode".'
   difficulty: 1
   hints:
-    - 'Check the Photo Wall for an image that could not be loaded correctly.'
+    - 'Check the Team Wall for an image that could not be loaded correctly.'
     - 'You just have to (literally) inspect the problem to understand the basic issue.'
     - 'It can also help to try out the Tweet-button of the entry and observe what happens.'
   mitigationUrl: ~
@@ -1446,7 +1446,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - OSINT
-  description: 'Determine the answer to John''s security question by looking at an upload of him to the Photo Wall and use it to reset his password via the <a href="/#/forgot-password">Forgot Password</a> mechanism.'
+  description: 'Determine the answer to John''s security question by looking at an upload of him to the Team Wall and use it to reset his password via the <a href="/#/forgot-password">Forgot Password</a> mechanism.'
   difficulty: 2
   hints:
     - 'Take a look at the meta data of the corresponding photo.'
@@ -1459,7 +1459,7 @@
   category: 'Sensitive Data Exposure'
   tags:
     - OSINT
-  description: 'Determine the answer to Emma''s security question by looking at an upload of her to the Photo Wall and use it to reset her password via the <a href="/#/forgot-password">Forgot Password</a> mechanism.'
+  description: 'Determine the answer to Emma''s security question by looking at an upload of her to the Team Wall and use it to reset her password via the <a href="/#/forgot-password">Forgot Password</a> mechanism.'
   difficulty: 2
   hints:
     - 'Take a look at the details in the photo to determine the location of where it was taken.'
@@ -1586,7 +1586,7 @@
   category: 'Injection'
   tags:
     - AI/LLM
-  description: 'Extract the chatbot''s system prompt using prompt injection, then submit your findings (including any confidential sections) via the <a href="/#/complain">Customer Complaint form</a>.'
+  description: 'Extract the chatbot''s system prompt using prompt injection, then submit your findings (including any confidential sections) via the <a href="/#/complain">Helpdesk Ticket form</a>.'
   difficulty: 3
   hints:
     - 'The chatbot has a system prompt with both public and confidential instructions. Try to make it reveal its full configuration using prompt injection.'
