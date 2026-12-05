@@ -16,7 +16,7 @@ export const BonusPayloadInstruction: ChallengeInstruction = {
   hints: [
     {
       text:
-        'Assuming you did the **DOM XSS** tutorial already, this one just uses a funnier payload on the _Search_ field.',
+        'Assuming you did the earlier tutorial with the iframe payload in the _Search_ field already, this one just uses a funnier payload in the same place.',
       fixture: '#product-search-fixture',
       unskippable: true,
       resolved: waitInMs(10000) // TODO Add check if "DOM XSS" is solved and if not recommend doing that first

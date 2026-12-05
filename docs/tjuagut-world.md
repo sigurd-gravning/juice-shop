@@ -42,11 +42,11 @@ Challenge descriptions attribute concerns to personas where it fits naturally. T
 
 | Storyline | Persona | Examples |
 |---|---|---|
-| IT admin console and identity | Jonas Berg | Admin Section, Password Strength, Password Hash Leak |
-| HR and people data | Sofie Lindqvist | GDPR Data Erasure, GDPR Data Theft |
-| Finance and budget | Henrik Aasen | Ephemeral Accountant, Forged Coupon |
-| Helpdesk | Eirik Dahl | Error Handling, Upload Size, Upload Type |
-| Supply chain and DevOps | Amir Haddad | Access Log, Misplaced IaC Files, Misplaced Signature File |
-| Project Ravn leak | Marte Solberg | Confidential Document |
-| Hugo, the AI helpdesk assistant | (Hugo) | Chatbot Prompt Injection, System Prompt Extraction |
-| Legacy accounts and features | (legacy) | Login Jim, Login Bender, Deprecated Interface |
+| IT admin console and identity | Jonas Berg | Jonas' Back Office, Jonas' Unbreakable Password, Jonas' Tight-lipped API |
+| HR and people data | Sofie Lindqvist | Chris' Ghost Account, Someone Else's Data Export |
+| Finance and budget | Henrik Aasen | Henrik's Phantom Accountant, Henrik's Homemade Budget Code |
+| Helpdesk | Eirik Dahl | Eirik's Error Screenshots, Oversized Attachment, Forbidden Attachment |
+| Supply chain and DevOps | Amir Haddad | Amir's Private Logs, Amir's Clean Deployment, Amir's Missing Monitoring Rules |
+| Project Ravn leak | Marte Solberg | Marte's Ravn Memo |
+| Hugo, the AI helpdesk assistant | (Hugo) | Hugo's Budget Code Policy, Hugo's Secret Instructions |
+| Legacy accounts and features | (legacy) | Legacy Login: Jim, Legacy Login: Bender, Legacy: B2B Interface |

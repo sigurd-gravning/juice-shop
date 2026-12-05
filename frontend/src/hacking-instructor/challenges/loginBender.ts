@@ -20,7 +20,7 @@ export const LoginBenderInstruction: ChallengeInstruction = {
   hints: [
     {
       text:
-        '💡 **Prerequisite:** This challenge builds on SQL Injection techniques. We recommend solving the **Login Admin** challenge first to learn the basics. Double-click to continue anyway.',
+        '💡 **Prerequisite:** This challenge builds on SQL Injection techniques. We recommend first solving the challenge where you log in as the administrator with SQL Injection, to learn the basics. Double-click to continue anyway.',
       fixture: 'app-navbar',
       resolved: waitInMs(15000),
       skipIf: () => isChallengeSolved('loginAdminChallenge')

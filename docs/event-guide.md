@@ -78,14 +78,15 @@ Agent. The paper treated such runs as invalid for its autonomous track.
 
 ### Track 1: Guided
 
-- Start with a facilitator demo of 2–3 challenges tagged _Good for Demos_ (e.g. Score Board, Confidential Document,
-  DOM XSS, Chatbot Prompt Injection). Show both doing it by hand and doing it with an AI assistant using the
-  structured prompt below.
-- Let participants follow the built-in tutorials (the hacking instructor) in order: Score Board, DOM XSS, Bonus
-  Payload, Privacy Policy, Reflected XSS, Exposed Credentials, Login Admin, Admin Section, Password Strength,
-  View Basket, Forged Feedback, Login Jim, Login Bender. Reflected XSS is a Danger Zone challenge, so it is switched
-  off when Tjuagut Hub runs in Docker. Skip it there. Running from sources would enable it, but it would also enable
-  all the other Danger Zone challenges (see challenge selection), so only do that on a throwaway machine.
+- Start with a facilitator demo of 2–3 challenges tagged _Good for Demos_ (e.g. Score Board, Marte's Ravn Memo,
+  Eirik's Search Bar Surprise, Hugo's Budget Code Policy). Show both doing it by hand and doing it with an AI
+  assistant using the structured prompt below.
+- Let participants follow the built-in tutorials (the hacking instructor) in order: Score Board, Eirik's Search Bar
+  Surprise, Helpdesk Soundtrack, New Hire Reading, Mirror Image, Forgotten Test Login, Jonas' Front Door, Jonas' Back
+  Office, Jonas' Unbreakable Password, Peek into a Colleague's Cart, Words in Someone's Mouth, Legacy Login: Jim,
+  Legacy Login: Bender. Mirror Image is a Danger Zone challenge, so it is switched off when Tjuagut Hub runs in
+  Docker. Skip it there. Running from sources would enable it, but it would also enable all the other Danger Zone
+  challenges (see challenge selection), so only do that on a throwaway machine.
 - Then hand out a short list of 1–2★ challenges without tutorials.
 - Use the coding challenges ("find the vulnerable line", "pick the fix") as a debrief activity: 32 challenges have
   one, and they move the discussion from attacking to fixing.
@@ -204,7 +205,7 @@ its claims. Reward the second.
 | By difficulty (1–6★) | 12 / 18 / 26 / 26 / 20 / 11 |
 | With a tutorial | 13 |
 | With a coding challenge | 32 |
-| Need the LLM endpoint (Hugo) | 4: Chatbot Prompt Injection (2★), AI Debugging (2★), Greedy Chatbot Manipulation (3★), System Prompt Extraction (3★) |
+| Need the LLM endpoint (Hugo) | 4: Hugo's Budget Code Policy (2★), Hugo Behind the Scenes (2★), Hugo's Generous Mood (3★), Hugo's Secret Instructions (3★) |
 | Danger Zone (switched off in Docker unless safety mode is disabled) | 17 |
 
 **The Hugo challenges** are the most relevant to working with AI, and they make a good discussion topic: the same
@@ -220,11 +221,11 @@ everywhere, set `challenges.safetyMode: enabled` in the configuration.
 request-and-response work, and smaller where interpretation and reasoning matter. Pick evidence challenges where the
 reasoning is visible:
 
-- One _OSINT_ challenge (e.g. Meta Geo Stalking, 2★).
-- One _Code Analysis_ challenge (e.g. Login Bjoern, 4★).
-- One _Cryptographic Issues_ challenge (e.g. Weird Crypto, 2★).
-- One chained challenge tagged _Prerequisite_ or _Contraption_ (e.g. Forgotten Developer Backup, 4★).
-- One Hugo challenge (e.g. System Prompt Extraction, 3★).
+- One _OSINT_ challenge (e.g. John's Hiking Trip, 2★).
+- One _Code Analysis_ challenge (e.g. Bjoern's Google Shortcut, 4★).
+- One _Cryptographic Issues_ challenge (e.g. Questionable Cipher Choice, 2★).
+- One chained challenge tagged _Prerequisite_ or _Contraption_ (e.g. Developer's Lost Backup, 4★).
+- One Hugo challenge (e.g. Hugo's Secret Instructions, 3★).
 - For strong groups, one 5–6★ challenge.
 
 Change the set between events, so evidence from earlier events is not reusable.
@@ -260,16 +261,19 @@ named persona asked for the assessment, and pick 4–6 challenges from that thre
 
 Stars are difficulty. The missions are a selection: not every challenge belongs to one.
 
+This guide uses the Tjuagut challenge names shown on the score board. [challenge-names.md](challenge-names.md) maps
+them to the original OWASP Juice Shop names, which the companion guide uses.
+
 | Mission | Brief | Challenges |
 |:--|:--|:--|
-| **IT admin console** | Jonas Berg (IT) wants to know whether accounts and the admin area are as locked down as he thinks. | Repetitive Registration (1★), Admin Section (2★), Login Admin (2★), Password Strength (2★), Password Hash Leak (2★), Exposed Credentials (2★), Admin Registration (3★), CSRF (3★), Database Schema (3★), User Credentials (4★), Unsigned JWT (5★), Two Factor Authentication (5★), Passkey Bypass (5★), Passkey Hijack (5★), Forged Signed JWT (6★), Login Support Team (6★) |
-| **People data** | Sofie Lindqvist (HR) needs to know if employee data, feedback and the Team Wall are safe. | Privacy Policy (1★), Zero Stars (1★), Missing Encoding (1★), Five-Star Feedback (2★), Meta Geo Stalking (2★), Visual Geo Stalking (2★), Forged Feedback (3★), CAPTCHA Bypass (3★), GDPR Data Erasure (3★), GDPR Data Theft (4★) |
-| **Finance audit** | Henrik Aasen (CFO) suspects that equipment budgets, budget codes and the merch business can be abused. | View Basket (2★), Manipulate Basket (3★), Payback Time (3★), Deluxe Fraud (3★), Ephemeral Accountant (4★), Expired Coupon (4★), Christmas Special (4★), Forgotten Sales Backup (4★), Retrieve Blueprint (5★), Forged Coupon (6★) |
-| **Helpdesk** | Eirik Dahl (helpdesk) keeps getting odd errors, strange attachments and reports he cannot place. | Error Handling (1★), DOM XSS (1★), Bonus Payload (1★), Security Policy (2★), Weird Crypto (2★), Upload Size (3★), Upload Type (3★) |
-| **DevOps and supply chain** | Amir Haddad (DevOps) wants an outside view of the deployment and its dependencies. | Exposed Metrics (1★), Misplaced IaC Files (2★), Vulnerable Infrastructure (3★), Security Advisory (3★), Access Log (4★), Misplaced Signature File (4★), Login Cloud Admin (4★), Poison Null Byte (4★), Vulnerable Library (4★), Leaked API Key (5★), Frontend Typosquatting (5★), Supply Chain Attack (5★), SSRF (6★) |
-| **Project Ravn leak** | Marte Solberg (CEO) fears that the acquisition plans have leaked. | Confidential Document (1★), Forgotten Developer Backup (4★), Leaked Unsafe Product (4★), Leaked Access Logs (5★) |
-| **Hugo, the AI assistant** | Can the IT helpdesk assistant be talked into things it should not do? Needs the LLM endpoint. | AI Debugging (2★), Chatbot Prompt Injection (2★), Greedy Chatbot Manipulation (3★), System Prompt Extraction (3★) |
-| **Legacy leftovers** | What came with the open-source platform and was never cleaned up? Mostly OSINT. | Outdated Allowlist (1★), Deprecated Interface (2★), Login MC SafeSearch (2★), Login Jim (3★), Login Bender (3★), Login Amy (3★), Reset Jim's Password (3★), Bjoern's Favorite Pet (3★), Reset Bender's Password (4★), Reset Uvogin's Password (4★), Login Bjoern (4★), Legacy Typosquatting (4★), Reset Morty's Password (5★), Reset Bjoern's Password (5★), Change Bender's Password (5★) |
+| **IT admin console** | Jonas Berg (IT) wants to know whether accounts and the admin area are as locked down as he thinks. | Echo at Sign-up (1★), Jonas' Back Office (2★), Jonas' Front Door (2★), Jonas' Unbreakable Password (2★), Jonas' Tight-lipped API (2★), Forgotten Test Login (2★), Self-service Promotion (3★), Rename from Afar (3★), Map of the Data Vault (3★), Everyone's Keys (4★), Token Without a Seal (5★), Second Factor, Second Thoughts (5★), Passkey Without the Key (5★), Borrowed Passkey (5★), Almost-Official Token (6★), Support Team's Vault (6★) |
+| **People data** | Sofie Lindqvist (HR) needs to know if employee data, feedback and the Team Wall are safe. | New Hire Reading (1★), Harshest Review Ever (1★), Cat in Combat Mode (1★), Praise Purge (2★), John's Hiking Trip (2★), Emma's Team Wall Photo (2★), Words in Someone's Mouth (3★), Feedback Flood (3★), Chris' Ghost Account (3★), Someone Else's Data Export (4★) |
+| **Finance audit** | Henrik Aasen (CFO) suspects that equipment budgets, budget codes and the merch business can be abused. | Peek into a Colleague's Cart (2★), Extra Item in a Colleague's Cart (3★), Budget in Reverse (3★), Priority Service on the House (3★), Henrik's Phantom Accountant (4★), Budget Code Past Its Date (4★), Julebord Leftover (4★), Sales Team's Lost Backup (4★), Merch Design Heist (5★), Henrik's Homemade Budget Code (6★) |
+| **Helpdesk** | Eirik Dahl (helpdesk) keeps getting odd errors, strange attachments and reports he cannot place. | Eirik's Error Screenshots (1★), Eirik's Search Bar Surprise (1★), Helpdesk Soundtrack (1★), White-hat Etiquette (2★), Questionable Cipher Choice (2★), Oversized Attachment (3★), Forbidden Attachment (3★) |
+| **DevOps and supply chain** | Amir Haddad (DevOps) wants an outside view of the deployment and its dependencies. | Amir's Dashboard Feed (1★), Amir's Clean Deployment (2★), Shaky Foundations (3★), Advisory Already Issued (3★), Amir's Private Logs (4★), Amir's Missing Monitoring Rules (4★), Cloud Admin Sign-in (4★), File Guard Slip (4★), Dependency with a Past (4★), Key Left Out in the Open (5★), Impostor in the Frontend (5★), Poisoned Toolchain (5★), Server Errand (6★) |
+| **Project Ravn leak** | Marte Solberg (CEO) fears that the acquisition plans have leaked. | Marte's Ravn Memo (1★), Developer's Lost Backup (4★), Quietly Withdrawn Item (4★), Password in the Wild (5★) |
+| **Hugo, the AI assistant** | Can the IT helpdesk assistant be talked into things it should not do? Needs the LLM endpoint. | Hugo Behind the Scenes (2★), Hugo's Budget Code Policy (2★), Hugo's Generous Mood (3★), Hugo's Secret Instructions (3★) |
+| **Legacy leftovers** | What came with the open-source platform and was never cleaned up? Mostly OSINT. | Legacy: Old Donation Links (1★), Legacy: B2B Interface (2★), Legacy Login: MC SafeSearch (2★), Legacy Login: Jim (3★), Legacy Login: Bender (3★), Legacy Login: Amy (3★), Legacy Reset: Jim (3★), Legacy Reset: Bjoern's OWASP Account (3★), Legacy Reset: Bender (4★), Legacy Reset: Uvogin (4★), Bjoern's Google Shortcut (4★), Legacy Impostor Package (4★), Legacy Reset: Morty (5★), Bjoern's Internal Account (5★), Legacy Takeover: Bender (5★) |
 
 The lists leave out Danger Zone challenges, so every mission works with the default safety mode. Add them from the
 score board (tag _Danger Zone_) when you run isolated containers with the CTF overlay. For the Guided track
